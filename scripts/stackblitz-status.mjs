@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { watch } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import process from 'node:process';
 
 const COLORS = {
@@ -11,14 +11,27 @@ const COLORS = {
   cyan: '\x1b[36m',
 };
 
-const WATCH_TARGETS = [
-  'src/index.ts',
-  'tests/unit/index.test.ts',
-  'tests/types/index.test.ts',
+// Проверки перезапускаются при сохранении любого файла в src/ и tests/ (включая новые файлы) и корневых конфигов.
+// Packages are watched by their src/ only: the build writes packages/*/dist, which must not trigger new runs.
+const WATCH_DIRS = ['src', 'tests', 'packages/shared/src', 'packages/core/src', 'packages/web/src'];
+const WATCH_FILES = [
   'README.md',
-  'tsconfig.json',
-  'vitest.config.ts',
   'package.json',
+  'tsconfig.json',
+  'tsconfig.app.json',
+  'tsconfig.node.json',
+  'tsconfig.vitest.json',
+  'vite.config.ts',
+  'vitest.config.ts',
+  'tailwind.config.ts',
+  'postcss.config.js',
+  'eslint.config.js',
+  'tsconfig.base.json',
+  'tsconfig.root.json',
+  'tsconfig.tests.json',
+  'packages/shared/tsconfig.json',
+  'packages/core/tsconfig.json',
+  'packages/web/tsconfig.json',
 ];
 
 let runNumber = 0;
@@ -126,16 +139,48 @@ function scheduleChecks(reason) {
   }, 150);
 }
 
-for (const target of WATCH_TARGETS) {
+function listFiles(dir) {
+  let entries;
   try {
-    watch(target, () => {
-      scheduleChecks(`change in ${target}`);
-    });
+    entries = readdirSync(dir, { withFileTypes: true });
   } catch {
-    // Ignore missing optional targets.
+    return [];
   }
+  return entries.flatMap((entry) => {
+    const path = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : listFiles(path);
+    return [path];
+  });
 }
 
+function snapshot() {
+  const state = new Map();
+  for (const path of [...WATCH_DIRS.flatMap(listFiles), ...WATCH_FILES]) {
+    try {
+      const info = statSync(path);
+      state.set(path, `${info.mtimeMs}:${info.size}`);
+    } catch {
+      // Missing optional file.
+    }
+  }
+  return state;
+}
+
+// Опрос раз в 500 мс: работает одинаково для существующих, новых и удалённых файлов.
+let known = snapshot();
+setInterval(() => {
+  const current = snapshot();
+  let changed = null;
+  for (const [path, stamp] of current) {
+    if (known.get(path) !== stamp) changed = path;
+  }
+  for (const path of known.keys()) {
+    if (!current.has(path)) changed = path;
+  }
+  known = current;
+  if (changed) scheduleChecks(`change in ${changed}`);
+}, 500);
+
 console.log(colorize('cyan', 'StackBlitz status runner started.'));
-console.log(colorize('dim', `Watching ${WATCH_TARGETS.join(', ')}`));
+console.log(colorize('dim', `Watching ${WATCH_DIRS.map((dir) => `${dir}/`).join(', ')} and project config files`));
 void executeChecks('initial run');
