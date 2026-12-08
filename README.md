@@ -2,26 +2,17 @@
 
 ## Goal
 
-Practice runtime validation with `zod`, infer TypeScript types from the schema, and handle invalid payloads through `safeParse`.
+Check an API response at runtime with a Zod schema and use the type inferred from it.
 
 ## Task
 
-1. Describe the API response with a `zod` schema.
-2. Infer the TypeScript type from the schema via `z.infer`.
-3. Validate unknown input with `safeParse`.
-4. Return a safe display label only for valid payloads.
-5. Make all tests pass.
+1. In `src/index.ts`, make `userApiResponseSchema` reject an `email` that is not an email address.
+2. `validateUserApiResponse(input: unknown)` returns the `safeParse` result: `success: true` with `data`, or `success: false` with `error.issues`.
+3. `getUserWelcomeLabel(input: unknown)` returns `'<displayName> (<role>)'` for valid data and `null` for anything else, without throwing.
 
 ## Constraints
 
-- do not use `any`
-- keep the API input type as `unknown`
-- invalid payloads must not throw
-- role and email must be validated by the schema
+- no `any`, no `as` to skip the check
+- the input stays `unknown`
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
