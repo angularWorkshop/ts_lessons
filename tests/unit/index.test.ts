@@ -5,7 +5,21 @@ describe('first typed greeting', () => {
     expect(greet('Max')).toBe('Hello, Max!');
   });
 
-  it('greets many people', () => {
+  it('keeps the name exactly as given', () => {
+    expect(greet('Anna Smith')).toBe('Hello, Anna Smith!');
+  });
+
+  it('greets many people in the same order', () => {
     expect(greetAll(['Max', 'Anna'])).toEqual(['Hello, Max!', 'Hello, Anna!']);
+  });
+
+  it('returns an empty array for an empty list', () => {
+    expect(greetAll([])).toEqual([]);
+  });
+
+  it('leaves the input array unchanged', () => {
+    const names = ['Max', 'Anna'];
+    greetAll(names);
+    expect(names).toEqual(['Max', 'Anna']);
   });
 });

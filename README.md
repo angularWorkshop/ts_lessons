@@ -2,31 +2,17 @@
 
 This branch contains the completed solution.
 
-## Goal
-
-Write your first typed TypeScript functions and see how runtime tests and type tests validate the result together.
-
 ## Task
 
-Review the final implementation in `src/index.ts`.
+Finish the two functions in `src/index.ts`:
 
-You need to implement:
+1. `greet(name: string): string` returns `Hello, <name>!`, for example `greet('Max')` → `'Hello, Max!'`. The name is used exactly as given.
+2. `greetAll(names: readonly string[]): string[]` returns one greeting per name, in the same order. An empty list gives `[]`, and the input array is not changed.
 
-1. `greet(name: string): string`
-2. `greetAll(names: readonly string[]): string[]`
+## Rules
 
-## Requirements
+- `greet(42)` and `greetAll(['Max', 7])` must not compile.
+- `greetAll` accepts a `readonly string[]`.
+- No `any`.
 
-- `greet('Max')` must return `Hello, Max!`
-- `greetAll(['Max', 'Anna'])` must return `['Hello, Max!', 'Hello, Anna!']`
-- `greetAll` must reuse `greet`
-- keep strict typing
-- do not use `any`
-
-## Run locally
-
-```bash
-npm install
-npm run check
-npm run build
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
