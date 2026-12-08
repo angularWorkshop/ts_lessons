@@ -4,6 +4,6 @@ export const users = [
 ];
 
 export function getPrimaryContact(list: readonly unknown[]): [string, boolean] {
-  // TODO: type the list correctly and return [boolean, string]
+  // TODO: describe what a user looks like, then return the pair the task asks for
   return ['No users', false];
 }
