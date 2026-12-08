@@ -1,26 +1,20 @@
 # Exercise 5.1: User model
 
-## Goal
-
-Practice object typing with `interface`, optional fields, readonly properties, and `extends`.
+This branch contains the completed solution.
 
 ## Task
 
-1. Create `interface User` with required and optional fields.
-2. Create `interface Admin extends User` with extra permissions.
-3. Implement `printUser(user: User): string`.
-4. Make the runtime tests and type tests pass.
+Finish the types and the function in `src/index.ts`:
 
-## Constraints
+1. `interface User`: `id: number`, `name: string`, optional `email?: string`.
+2. `interface Admin extends User` with `readonly permissions: readonly string[]`.
+3. `adminUser: Admin` = `{ id: 100, name: 'Course Admin', permissions: ['manage-users', 'publish-course'] }`.
+4. `printUser(user: User): string` returns `'<name> <<email>>'`: `'Max <max@example.com>'`, or `'Anna <no email>'` when there is no email.
 
-- keep strict typing
-- do not use `any`
-- `email` must stay optional
-- `permissions` must be readonly
+## Rules
 
-## Run locally
+- `adminUser.permissions.push(...)` and `adminUser.permissions = []` must not compile.
+- `printUser({ id: 3 })` must not compile.
+- No `any`.
 
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.

@@ -9,7 +9,15 @@ describe('user model exercise', () => {
     expect(printUser({ id: 2, name: 'Anna' })).toBe('Anna <no email>');
   });
 
-  it('keeps readonly admin permissions data', () => {
-    expect(adminUser.permissions).toEqual(['manage-users', 'publish-course']);
+  it('describes the admin as a full user', () => {
+    expect(adminUser).toEqual({
+      id: 100,
+      name: 'Course Admin',
+      permissions: ['manage-users', 'publish-course'],
+    });
+  });
+
+  it('prints an admin like any other user', () => {
+    expect(printUser(adminUser)).toBe('Course Admin <no email>');
   });
 });
