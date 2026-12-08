@@ -3,6 +3,6 @@ export const studentAge: unknown = '28';
 export const isStudentActive: unknown = 'true';
 
 export function describeUnknownValue(value: unknown): string {
-  // TODO: handle string, number and boolean values with type guards
+  // TODO: find out what kind of value came in before using it
   return 'TODO';
 }
