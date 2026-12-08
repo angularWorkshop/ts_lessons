@@ -1,48 +1,11 @@
 # Capstone 3: Type-Safe Mini-Framework
 
-Build a publish-ready mini-framework around a type-safe router.
+A small router framework: route definitions with Zod schemas, branded types, `Result`-based errors, and the `@logged` and `@cached` decorators. Input validation, the decorators and the package manifest are ready. What's missing is the core of the router in `src/router.ts`.
 
-Project requirements:
+## Task
 
-- `Router<Routes>` with route-name and route-input inference
-- branded types for framework entities
-- `Result`-based error handling
-- Zod validation for route inputs
-- decorators for logging and caching
-- type tests for the public API
-- dual ESM/CJS package that survives `npm pack`
+1. `buildPath(name, input)`: after validation, replace every `:param` in the route path with the URL-encoded param value, add the search values as a query string (`?tab=settings`, undefined values skipped, no `?` when empty) and return `ok(path)` as a `RoutePath`. A `:param` with no value gives `Err` with code `MISSING_PARAM`, message `Missing params: <names>` and the names in `issues`.
+2. `navigate(name, input)`: after validation, build the path with `buildPath` and return `ok` with the navigation record from `createRouteRecord`. Errors from validation or `buildPath` are returned as they are.
+3. Keep validation, logging (`buildPath:2`, `navigate:2`) and caching (a repeated `buildPath` with the same input returns the cached result) working.
 
-Current lesson state:
-
-- the public API surface is scaffolded
-- branded helpers, `Result`, decorators, and route definitions are in place
-- package publishing config is already wired
-- the core router behavior is still incomplete
-
-Your task:
-
-1. Implement `buildPath()` so it validates route input and resolves a final path.
-2. Implement `navigate()` so it returns a typed navigation record wrapped in `Result`.
-3. Keep Zod parsing, branded outputs, caching, and logging behavior intact.
-4. Ensure `npm run check` and `npm run pack:check` both pass.
-
-Acceptance criteria:
-
-- invalid route input returns `Err`
-- valid navigation returns branded route data
-- repeated path builds reuse cached results
-- logs record decorated router calls
-- the package builds and packs as a dual-mode library
-
-Local verification:
-
-```bash
-PATH="$HOME/.nvm/versions/node/v24.13.0/bin:$PATH" \
-~/.nvm/versions/node/v24.13.0/bin/node \
-~/.nvm/versions/node/v24.13.0/lib/node_modules/npm/bin/npm-cli.js run check
-
-PATH="$HOME/.nvm/versions/node/v24.13.0/bin:$PATH" \
-npm_config_cache=/tmp/npm-cache-ts-lessons \
-~/.nvm/versions/node/v24.13.0/bin/node \
-~/.nvm/versions/node/v24.13.0/lib/node_modules/npm/bin/npm-cli.js run pack:check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.

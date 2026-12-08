@@ -15,6 +15,7 @@ type UserId = Brand<string, 'UserId'>;
 
 const routes = {
   home: defineRoute({ path: '/' }),
+  team: defineRoute({ path: '/teams/:teamId' }),
   userDetails: defineRoute({
     path: '/users/:userId',
     params: z.object({
@@ -41,8 +42,19 @@ describe('capstone router runtime', () => {
     });
   });
 
-  it('wraps invalid route input in Err', () => {
+  it('skips empty search, encodes params, and keeps invalid input in Err', () => {
     const router = createRouter(routes);
+
+    expect(router.buildPath('home', { params: {} })).toEqual({ ok: true, value: '/' });
+    expect(router.buildPath('userDetails', { params: { userId: 'ann lee' } })).toEqual({
+      ok: true,
+      value: '/users/ann%20lee',
+    });
+    expect(router.buildPath('userDetails', { params: { userId: 'user-7' }, search: {} })).toEqual({
+      ok: true,
+      value: '/users/user-7',
+    });
+
     const result = router.navigate('userDetails', {
       params: { userId: '' },
       search: { tab: 'overview' },
@@ -57,6 +69,20 @@ describe('capstone router runtime', () => {
         issues: ['userId: Too small: expected string to have >=1 characters'],
       },
     });
+  });
+
+  it('reports a path param that the route schema does not provide', () => {
+    const router = createRouter(routes);
+
+    expect(router.buildPath('team', { params: {} })).toEqual({
+      ok: false,
+      error: {
+        code: 'MISSING_PARAM',
+        message: 'Missing params: teamId',
+        issues: ['teamId'],
+      },
+    });
+    expect(isErr(router.navigate('team', { params: {} }))).toBe(true);
   });
 
   it('returns a typed navigation record with logging', () => {
@@ -84,21 +110,20 @@ describe('capstone router runtime', () => {
     expect(router.getLogs()).toEqual(['buildPath:2', 'navigate:2']);
   });
 
-  it('caches repeated path builds', () => {
+  it('caches repeated successful path builds per input', () => {
     const router = createRouter(routes);
+    const input = { params: { userId: 'user-42' }, search: { tab: 'settings' as const } };
 
-    router.buildPath('userDetails', {
-      params: { userId: 'user-42' },
-      search: { tab: 'settings' },
-    });
-    router.buildPath('userDetails', {
-      params: { userId: 'user-42' },
-      search: { tab: 'settings' },
-    });
+    const first = router.buildPath('userDetails', input);
+    const second = router.buildPath('userDetails', input);
 
-    expect(router.getStats()).toEqual({
-      pathBuilds: 1,
-    });
+    expect(first).toEqual({ ok: true, value: '/users/user-42?tab=settings' });
+    expect(second).toBe(first);
+    expect(router.getStats()).toEqual({ pathBuilds: 1 });
+
+    router.buildPath('userDetails', { params: { userId: 'user-43' } });
+
+    expect(router.getStats()).toEqual({ pathBuilds: 2 });
   });
 });
 
