@@ -2,25 +2,19 @@
 
 ## Goal
 
-Practice branded types for domain identifiers and prevent accidental mixing of IDs that are all represented by strings at runtime.
+User, order and product ids are all strings, so the compiler lets you pass an order id where a user id is expected. Make `Brand<T, Tag>` produce a type that keeps the ids apart.
 
 ## Task
 
-1. Implement a reusable `Brand<T, Tag>` helper.
-2. Define `UserId`, `OrderId`, and `ProductId` with distinct brands.
-3. Make the factory functions return the correct branded IDs.
-4. Ensure `assignOrderToUser` and `reserveProduct` only accept the matching ID types.
-5. Make all tests pass.
+1. Change `Brand<T, Tag>` in `src/index.ts` so that `Brand<string, 'UserId'>`, `Brand<string, 'OrderId'>` and `Brand<string, 'ProductId'>` are different types.
+2. A branded id is still usable as a `string`, and at runtime it is a plain string.
 
-## Constraints
+## Rules
 
-- keep runtime values as plain strings
-- do not use `any`
-- different branded IDs must not be assignable to each other
+- these must not compile: assigning an `OrderId` to a `UserId`, a `ProductId` to an `OrderId`, a plain string literal to a `UserId`; `assignOrderToUser(orderId, userId)`, `reserveProduct(userId, productId)`, `createOrderRecord(orderId, 100)`
+- `const text: string = userId` compiles
+- only `Brand` changes; the factory functions and the rest of the file stay as they are
+- no `any`
+- Vitest is green from the start; watch the `TYPE ERRORS` block
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
