@@ -1,26 +1,20 @@
 # Exercise 5.3: Index signatures
 
-## Goal
-
-Practice dictionary-like object typing with index signatures, required fields, and a typed fallback lookup.
+This branch contains the completed solution.
 
 ## Task
 
-1. Describe a translation dictionary with an index signature.
-2. Keep required fields next to the dynamic keys.
-3. Implement `getTranslation`.
-4. Make all tests pass.
+In `src/index.ts`:
 
-## Constraints
+1. `TranslationDictionary` has the required `defaultLocale: string` and `fallbackMessage: string`, and any other key with a `string` value (`[key: string]: string`). Numbers are not allowed.
+2. `getTranslation(dictionary: TranslationDictionary, key: string): string` returns `dictionary[key]`; if there is no such key, it returns that dictionary's `fallbackMessage`.
 
-- keep strict typing
-- do not use `any`
-- the dictionary values must stay strings
-- fallback must come from the dictionary itself
+Examples with `messages`: `'welcome'` → `'Welcome'`, `'unknown'` → `'Missing translation'`. An empty translation `''` is returned as is.
 
-## Run locally
+## Rules
 
-```bash
-npm install
-npm run check
-```
+- A dictionary with `itemsPerPage: 20` (a number) must not compile.
+- A dictionary without `fallbackMessage` must not compile.
+- No `any`.
+
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
