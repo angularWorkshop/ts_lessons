@@ -18,7 +18,7 @@ export function formatUserName(user: User): string {
   return user.name.toUpperCase();
 }
 
-export function getUserById(users: User[], id: string): string | undefined {
+export function getUserById(users: User[], id: string): string {
   const user = users.find((u) => u.id === id);
   return user?.name ?? 'Unknown';
 }
