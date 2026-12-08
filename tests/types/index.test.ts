@@ -46,3 +46,22 @@ describe('compiler diagnostics typing', () => {
     expectTypeOf(optimized).toEqualTypeOf<CompilerConfigProfile>();
   });
 });
+
+// Compile-only checks: nothing here runs during Vitest.
+function profileContracts(): void {
+  // @ts-expect-error incremental is a boolean, not a string.
+  optimizeCompilerProfile({ incremental: 'yes' });
+
+  // @ts-expect-error include is a list of patterns, not one string.
+  optimizeCompilerProfile({ include: 'src/**/*.ts' });
+
+  // @ts-expect-error faster is a boolean.
+  const verdict: string = compareBuildRuns(
+    parseExtendedDiagnostics(''),
+    parseExtendedDiagnostics(''),
+  ).faster;
+
+  void verdict;
+}
+
+void profileContracts;

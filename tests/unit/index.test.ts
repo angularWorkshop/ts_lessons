@@ -1,7 +1,9 @@
+import { describe, expect, it } from 'vitest';
 import {
   compareBuildRuns,
   optimizeCompilerProfile,
   parseExtendedDiagnostics,
+  type CompilerDiagnostics,
 } from '../../src/index';
 
 const coldBuildReport = `Files:                         121
@@ -28,6 +30,22 @@ Bind time:                   0.08
 Check time:                  0.61
 Total time:                  1.17`;
 
+function withTotalTime(totalTimeMs: number): CompilerDiagnostics {
+  return {
+    files: 1,
+    lines: 1,
+    identifiers: 1,
+    symbols: 1,
+    types: 1,
+    instantiations: 1,
+    memoryUsedMb: 1,
+    parseTimeMs: 1,
+    bindTimeMs: 1,
+    checkTimeMs: 1,
+    totalTimeMs,
+  };
+}
+
 describe('parseExtendedDiagnostics', () => {
   it('extracts numeric metrics from a diagnostics report', () => {
     expect(parseExtendedDiagnostics(coldBuildReport)).toEqual({
@@ -44,6 +62,22 @@ describe('parseExtendedDiagnostics', () => {
       totalTimeMs: 3280,
     });
   });
+
+  it('rounds memory to hundredths, times to whole milliseconds, and uses 0 for missing lines', () => {
+    expect(parseExtendedDiagnostics('Memory used: 1234K\nTotal time: 0.1234')).toEqual({
+      files: 0,
+      lines: 0,
+      identifiers: 0,
+      symbols: 0,
+      types: 0,
+      instantiations: 0,
+      memoryUsedMb: 1.23,
+      parseTimeMs: 0,
+      bindTimeMs: 0,
+      checkTimeMs: 0,
+      totalTimeMs: 123,
+    });
+  });
 });
 
 describe('compareBuildRuns', () => {
@@ -57,6 +91,20 @@ describe('compareBuildRuns', () => {
       improvementPercent: 64.33,
     });
   });
+
+  it('is not faster when the repeated build takes the same time or longer', () => {
+    expect(compareBuildRuns(withTotalTime(1000), withTotalTime(1000))).toEqual({
+      savedMs: 0,
+      faster: false,
+      improvementPercent: 0,
+    });
+    expect(compareBuildRuns(withTotalTime(1000), withTotalTime(1500))).toEqual({
+      savedMs: -500,
+      faster: false,
+      improvementPercent: -50,
+    });
+    expect(compareBuildRuns(withTotalTime(0), withTotalTime(0)).improvementPercent).toBe(0);
+  });
 });
 
 describe('optimizeCompilerProfile', () => {
@@ -68,6 +116,21 @@ describe('optimizeCompilerProfile', () => {
     ).toEqual({
       incremental: true,
       tsBuildInfoFile: '.tsbuildinfo',
+      include: ['src/**/*.ts', 'tests/**/*.ts'],
+      exclude: ['dist', 'coverage', 'node_modules'],
+    });
+  });
+
+  it('keeps a custom tsBuildInfoFile, fills the default include and replaces exclude', () => {
+    expect(
+      optimizeCompilerProfile({
+        incremental: false,
+        tsBuildInfoFile: 'cache/app.tsbuildinfo',
+        exclude: ['build'],
+      }),
+    ).toEqual({
+      incremental: true,
+      tsBuildInfoFile: 'cache/app.tsbuildinfo',
       include: ['src/**/*.ts', 'tests/**/*.ts'],
       exclude: ['dist', 'coverage', 'node_modules'],
     });
