@@ -1,5 +1,5 @@
 export type ValidationRule<V> = (value: V) => string | null;
-// TODO: each key K needs rules for T[K], not the union of all field values.
+// TODO: right now every field gets rules for the union of all field values of the form.
 export type ValidationSchema<T extends object> = { [K in keyof T]-?: readonly ValidationRule<T[keyof T]>[] };
 export type ValidationResult<T> =
   | { valid: true; data: T }
