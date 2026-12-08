@@ -1,30 +1,17 @@
 # Topic 3.2 — never and void
 
-This branch contains the completed solution for the second exercise in Topic 3.
-
-## Goal
-
-Practice the difference between `never` and `void` in real functions.
+This branch contains the completed solution.
 
 ## Task
 
-The final solution does the following:
+Fix the two functions in `src/index.ts`:
 
-1. implement `throwError(message: string): never`
-2. implement `logMessage(message: string): void`
-3. leave a short explanation in the source about the difference between `void` and `undefined`
+1. `throwError(message: string): never` throws `new Error(message)` and never returns, even for an empty message.
+2. `logMessage(message: string): void` prints the message with `console.log` once and returns nothing (`undefined` at runtime).
 
-## Requirements
+## Rules
 
-- `throwError` always throws
-- `logMessage` does not return a useful value
-- the source file mentions both `void` and `undefined`
-- do not use `any`
+- `const saved: string = logMessage('Saved')` must not compile.
+- No `any`.
 
-## Run locally
-
-```bash
-npm install
-npm run check
-npm run build
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
