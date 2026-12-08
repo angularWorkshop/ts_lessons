@@ -2,25 +2,18 @@
 
 ## Goal
 
-Use `declare global` to augment built-in types and add global variables with proper typing.
+`src/index.ts` adds `unique()` to every array and puts an `ENV` object on `globalThis`. The code runs, but the compiler doesn't know about either. Describe them in `src/globals.d.ts`.
 
 ## Task
 
-1. Open `src/globals.d.ts` and fill in the `declare global` block.
-2. Augment `Array<T>` with a `unique(): T[]` method.
-3. Declare a global `ENV` variable of type `AppEnv`.
-4. The runtime implementations in `src/index.ts` are already in place — only the type declarations are missing.
-5. Make all tests pass.
+1. In the `declare global` block of `src/globals.d.ts`, add the method `unique()` to the built-in `Array<T>` interface. It returns an array of the same element type, `T[]`.
+2. In the same block, declare the global variable `ENV` of type `AppEnv` from `src/types.ts`.
 
 ## Constraints
 
-- only modify `src/globals.d.ts` — do not touch `src/index.ts` or `src/types.ts`
-- do not use `any`
-- the augmentation must not break existing Array methods
+- only modify `src/globals.d.ts`; don't touch `src/index.ts` or `src/types.ts`
+- no `any`
+- built-in array methods keep their types
+- `ENV.mode = 'staging'` and `const nums: number[] = ['a', 'b'].unique()` must not compile
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
