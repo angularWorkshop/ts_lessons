@@ -3,6 +3,7 @@ import {
   addUsd,
   convertEurToUsd,
   eur,
+  formatMoney,
   rub,
   usd,
   type EUR,
@@ -31,7 +32,24 @@ addUsd(fifteenUsd, ninetyRub);
 // @ts-expect-error convertEurToUsd expects EUR as the source currency.
 convertEurToUsd(fifteenUsd, 1.1);
 
+// @ts-expect-error a plain number is not USD: use usd().
+const rawUsd: USD = 15;
+
+// @ts-expect-error formatMoney takes branded amounts only.
+formatMoney(15, 'USD');
+
+// @ts-expect-error arithmetic drops the brand: the sum is a plain number.
+const lostBrand: USD = fifteenUsd + fifteenUsd;
+
+// A branded amount is still a number wherever a number is expected.
+const plainAmount: number = fifteenUsd;
+const rounded: string = fifteenUsd.toFixed(2);
+
 void invalidEur;
+void rawUsd;
+void lostBrand;
+void plainAmount;
+void rounded;
 
 test('branded currencies compile correctly', () => {
   expect(true).toBe(true);

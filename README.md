@@ -2,25 +2,19 @@
 
 ## Goal
 
-Practice branded numeric types so that money values in different currencies cannot be mixed accidentally.
+`EUR`, `USD` and `RUB` are all `number`, so the compiler lets you add euros to dollars. Make `Brand<T, Tag>` produce a type that keeps the currencies apart.
 
 ## Task
 
-1. Implement branded types `EUR`, `USD`, and `RUB`.
-2. Make the currency factory helpers return the correct brands.
-3. Keep `convertEurToUsd` and `addUsd` properly typed.
-4. Ensure incompatible currency values cannot be passed where a different brand is required.
-5. Make all tests pass.
+1. Change `Brand<T, Tag>` in `src/index.ts` so that `Brand<number, 'EUR'>`, `Brand<number, 'USD'>` and `Brand<number, 'RUB'>` are different types.
+2. A branded amount is still usable as a `number`, and at runtime it is a plain number.
 
-## Constraints
+## Rules
 
-- keep runtime values as plain numbers
-- do not use `any`
-- cross-currency operations must require an explicit conversion step
+- these must not compile: assigning `USD` to `EUR`, a plain number to `USD`, `fifteenUsd + fifteenUsd` to `USD`; `addUsd(tenEur, fifteenUsd)`, `addUsd(fifteenUsd, ninetyRub)`, `convertEurToUsd(fifteenUsd, 1.1)`, `formatMoney(15, 'USD')`
+- `const amount: number = fifteenUsd` compiles
+- only `Brand` changes; the factories and functions stay as they are
+- no `any`
+- Vitest is green from the start; watch the `TYPE ERRORS` block
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
