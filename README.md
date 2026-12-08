@@ -1,25 +1,11 @@
 # Exercise 15.1: Type-safe events
 
-## Goal
-
-Practice template literal types by deriving event names from an object shape.
-
 ## Task
 
-1. Implement `EventName<T>`.
-2. Make `EventEmitter<T>.on(...)` accept only valid event names.
-3. Type the handler payload according to the event source key.
-4. Make all tests pass.
+1. `EventName<T>` is `on` + each key of `T` with a capital first letter: `EventName<ProfileEvents>` is `'onName' | 'onAge' | 'onIsOnline'`.
+2. `emitter.on(event, handler)` and `emitter.emit(event, value)` accept only those names, and the value type follows the event: `onName` carries a `string`, `onAge` a `number`, `onIsOnline` a `boolean`.
+3. `'nameChanged'` as an event name, `emit('onName', 42)`, a handler `(value: string)` for `onAge`, and `emit('onEmail', …)` must not compile.
 
-## Constraints
+The emitter already works at runtime, so Vitest is green from the start. Watch the `TYPE ERRORS` block in the terminal.
 
-- keep strict typing
-- do not use `any`
-- use `Capitalize` and template literal types
-
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
