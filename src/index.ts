@@ -1,3 +1,5 @@
+// TODO: both types ignore T for now. They should accept only function types
+// and pull the result type and the parameter list out of them.
 export type MyReturnType<T> = unknown;
 
 export type MyParameters<T> = unknown[];
