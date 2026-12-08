@@ -45,3 +45,23 @@ describe('typescript monorepo types', () => {
     ).toEqualTypeOf<DashboardCard[]>();
   });
 });
+
+// Compile-only checks: nothing here runs during Vitest.
+function packageContracts(): void {
+  const input: DashboardInput = {
+    // @ts-expect-error metric keys come from @app/shared.
+    key: 'visits',
+    label: 'Visits',
+    value: 1,
+    unit: 'count',
+    delta: 0,
+  };
+
+  // @ts-expect-error a trend is one of the shared Trend values.
+  const trend: Trend = 'sideways';
+
+  void input;
+  void trend;
+}
+
+void packageContracts;

@@ -1,37 +1,18 @@
 # Topic 28.1: TypeScript Monorepo
 
-Build a small TypeScript monorepo for an analytics dashboard.
-
-Packages:
+A small TypeScript monorepo for an analytics dashboard:
 
 - `@app/shared` — shared domain types and formatting helpers
-- `@app/core` — dashboard assembly logic on top of shared utilities
-- `@app/web` — presentation layer that consumes the core package
+- `@app/core` — dashboard assembly on top of `@app/shared`
+- `@app/web` — presentation layer on top of `@app/core` and `@app/shared`
 
-Current state:
+The code of all packages is ready; the root `src/index.ts` re-exports the public API. Building the workspace with `tsc -b` fails because the project references are incomplete.
 
-- the package source code is already in place
-- the root repository exposes the public API through `src/index.ts`
-- `vitest` is configured to resolve workspace aliases
-- `tsc -b` currently fails because the project references are incomplete
+## Task
 
-Your task:
+1. In `packages/core/tsconfig.json`, add a reference to `../shared`.
+2. In `packages/web/tsconfig.json`, add references to `../core` and `../shared`.
+3. `packages/shared/tsconfig.json` stays without references: the graph goes one way, `shared → core → web`.
+4. `tsc -b tsconfig.json` builds every project without errors (a test runs it).
 
-1. Fix the `Project References` configuration so `tsc -b` can build the whole workspace.
-2. Keep the dependency graph one-way: `shared -> core -> web`.
-3. Ensure changes in `@app/shared` are visible from `@app/core` and `@app/web` without manual copying.
-
-Acceptance criteria:
-
-- `npm run typecheck` passes
-- `npm run test` passes
-- `npm run build` builds all projects with `tsc -b`
-- there are no circular dependencies between packages
-
-Local check:
-
-```bash
-PATH="$HOME/.nvm/versions/node/v24.13.0/bin:$PATH" \
-~/.nvm/versions/node/v24.13.0/bin/node \
-~/.nvm/versions/node/v24.13.0/lib/node_modules/npm/bin/npm-cli.js run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
