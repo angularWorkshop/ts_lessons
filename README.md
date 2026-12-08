@@ -1,25 +1,20 @@
 # Exercise 6.2: Callback typing
 
-## Goal
-
-Practice typing callback parameters, generic helpers, and predicate function aliases.
+This branch contains the completed solution.
 
 ## Task
 
-1. Create `Predicate<T>`.
-2. Type `mapValues` and `filterValues`.
-3. Make callbacks strongly typed.
-4. Make all tests pass.
+The helpers in `src/index.ts` already work at runtime; your job is the types. The tests pass from the start: watch the `TYPE ERRORS` block.
 
-## Constraints
+1. `Predicate<T>` is a function type `(value: T) => boolean`.
+2. `mapValues<T, U>(items: readonly T[], transform: (value: T, index: number) => U): U[]` — the callback gets the element and its index.
+3. `filterValues<T>(items: readonly T[], predicate: Predicate<T>): T[]`.
 
-- keep strict typing
-- do not use `any`
-- preserve generic inference for both helpers
+## Rules
 
-## Run locally
+- Callback parameters are inferred from the array: `mapValues(['a', 'bb'], (value) => value.length)` is `number[]`.
+- Readonly arrays are accepted.
+- A callback with the wrong parameter type, a predicate that returns a string, and `Predicate<string>` with a number parameter must not compile.
+- No `any`.
 
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
