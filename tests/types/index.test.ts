@@ -24,8 +24,19 @@ const invalidMappedOk: Result<number, never> = ok(1).map((value) => value.toStri
 // @ts-expect-error err('x').mapErr(...) must change the error type to number.
 const invalidMappedErr: Result<never, string> = err('boom').mapErr((error) => error.length);
 
+// @ts-expect-error parseJsonResult returns a typed error, the value is unknown until checked.
+const invalidParsed: Result<{ id: string }, string> = parseJsonResult('{}');
+
+// match needs both handlers: a forgotten error branch does not compile.
+function forgetErrorBranch(result: Result<number, string>): number {
+  // @ts-expect-error the err handler is missing.
+  return result.match({ ok: (value) => value });
+}
+
 void invalidMappedOk;
 void invalidMappedErr;
+void invalidParsed;
+void forgetErrorBranch;
 
 test('Result type contracts compile', () => {
   expect(true).toBe(true);

@@ -2,26 +2,19 @@
 
 ## Goal
 
-Practice type-safe error handling with `Result<T, E>` and replace thrown JSON parsing errors with an explicit typed contract.
+Handle errors as values: `Result<T, E>` holds either a success value or an error, and the type says which.
 
 ## Task
 
-1. Implement `ok(value)` and `err(error)` factories.
-2. Implement `map`, `mapErr`, and `match` on `Result<T, E>`.
-3. Rewrite `parseJsonResult` so it returns `Result` instead of throwing.
-4. Keep the consumer chain free from `try/catch`.
-5. Make all tests pass.
+1. In `src/index.ts`, implement `map`, `mapErr` and `match` inside `ok(value)` and `err(error)`.
+2. `map` runs its callback only on an `ok` result, `mapErr` only on an `err` result; the other branch passes through unchanged.
+3. `match` calls the `ok` or the `err` handler and returns what it returned.
+4. `parseJsonResult` returns `err('Invalid JSON')` for broken JSON instead of throwing.
+5. `getUserNameUppercase` stays as it is: no `try/catch`, the error goes through the chain.
 
 ## Constraints
 
-- do not use `any`
-- `map` must transform only successful values
-- `mapErr` must transform only errors
-- invalid JSON must become a typed error value
+- no `any`
+- the types in `src/index.ts` stay as they are
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.

@@ -16,24 +16,41 @@ export interface JsonUser {
 }
 
 export function ok<T>(value: T): Result<T, never> {
+  // TODO: a successful result keeps its value; decide which callbacks run on this branch.
+  void value;
   return {
     kind: 'ok',
-    map: () => ok(value) as Result<unknown, never>,
-    mapErr: () => ok(value),
-    match: (handlers) => handlers.ok(value),
-  } as Result<T, never>;
+    map: () => {
+      throw new Error('Not implemented');
+    },
+    mapErr: () => {
+      throw new Error('Not implemented');
+    },
+    match: () => {
+      throw new Error('Not implemented');
+    },
+  };
 }
 
 export function err<E>(error: E): Result<never, E> {
+  // TODO: a failed result keeps its error; decide which callbacks run on this branch.
+  void error;
   return {
     kind: 'err',
-    map: () => err(error),
-    mapErr: () => err(error) as Result<never, unknown>,
-    match: (handlers) => handlers.err(error),
-  } as Result<never, E>;
+    map: () => {
+      throw new Error('Not implemented');
+    },
+    mapErr: () => {
+      throw new Error('Not implemented');
+    },
+    match: () => {
+      throw new Error('Not implemented');
+    },
+  };
 }
 
 export function parseJsonResult(raw: string): Result<unknown, string> {
+  // TODO: broken JSON must come back as an error value, not as an exception.
   return ok(JSON.parse(raw));
 }
 
