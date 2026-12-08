@@ -58,5 +58,20 @@ describe('capstone router types', () => {
 
     // @ts-expect-error userId is required
     router.navigate('userDetails', { params: {} });
+
+    // @ts-expect-error tab accepts only overview or settings
+    router.buildPath('userDetails', { params: { userId: 'user-1' }, search: { tab: 'billing' } });
+
+    // @ts-expect-error unknown route name must not compile in buildPath either
+    router.buildPath('profile', { params: {} });
+  });
+
+  it('exposes branded params on a successful navigation', () => {
+    const result = router.navigate('userDetails', { params: { userId: 'user-1' } });
+
+    if (result.ok) {
+      expectTypeOf(result.value.params.userId).toEqualTypeOf<UserId>();
+      expectTypeOf(result.value.path).toEqualTypeOf<RoutePath>();
+    }
   });
 });
