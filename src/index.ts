@@ -1,9 +1,9 @@
 export function throwError(message: string): Error {
-  // TODO: this function should throw and use the never return type
+  // TODO: report the problem right here instead of handing it back to the caller
   return new Error(message);
 }
 
 export function logMessage(message: string): string {
-  // TODO: this function should log and use the void return type
+  // TODO: this logger only prints; callers should get nothing back
   return message;
 }
