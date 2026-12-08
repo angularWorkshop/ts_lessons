@@ -2,26 +2,21 @@
 
 ## Goal
 
-Practice runtime validation of environment variables, derive the final TypeScript type from the schema, and expose a typed `env` object.
+Turn raw environment variables (all strings) into a checked, typed config object.
 
 ## Task
 
-1. Describe the required environment variables with a `zod` schema.
-2. Parse raw env input at startup.
-3. Convert string values into final runtime types where needed.
-4. Export helpers that return a fully typed env object.
-5. Make all tests pass.
+1. In `src/index.ts`, change `envSchema` so that its output matches `AppEnv`:
+   - `DATABASE_URL` must be a URL;
+   - `PORT` becomes a positive integer number (`'3000'` → `3000`);
+   - `NODE_ENV` is one of `'development'`, `'test'`, `'production'`;
+   - `ENABLE_CACHE` accepts only `'true'` or `'false'` and becomes a boolean.
+2. `parseEnv(source)` returns `envSchema.parse(source)` without casts; invalid input throws a `ZodError`.
+3. `createEnv(source)` returns the same object as `parseEnv`.
 
 ## Constraints
 
-- input must be `Record<string, string | undefined>`
-- invalid env must fail with a readable `ZodError`
-- `PORT` must become a number
-- `ENABLE_CACHE` must become a boolean
+- no `any`, no `as`
+- do not change `AppEnv` and `EnvSource`
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.

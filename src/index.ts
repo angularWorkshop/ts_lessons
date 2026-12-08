@@ -9,6 +9,7 @@ export interface AppEnv {
   ENABLE_CACHE: boolean;
 }
 
+// TODO: every variable arrives as a string; the schema should check it and turn it into the type from AppEnv.
 export const envSchema = z.object({
   DATABASE_URL: z.string(),
   PORT: z.string(),
@@ -17,6 +18,7 @@ export const envSchema = z.object({
 });
 
 export function parseEnv(source: EnvSource): AppEnv {
+  // TODO: once the schema output matches AppEnv, the cast is not needed.
   return envSchema.parse(source) as unknown as AppEnv;
 }
 
