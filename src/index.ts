@@ -1,3 +1,4 @@
+// TODO: the contract does not say what getById and delete give back to the caller.
 export interface Repository<T, ID> {
   save(entity: T): void;
   getById(id: ID): unknown;
@@ -6,6 +7,8 @@ export interface Repository<T, ID> {
   delete(id: ID): void;
 }
 
+// TODO: T can be any object, so save() has no id to use and invents a key.
+// Tell the compiler that every entity carries an id of type ID.
 export class InMemoryRepository<T extends object, ID> implements Repository<T, ID> {
   private readonly items = new Map<ID, T>();
 
