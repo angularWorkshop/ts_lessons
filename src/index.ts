@@ -28,7 +28,7 @@ export function loadData(): void {
 }
 
 // Issue 6: consistent-type-imports — value import used only as type
-import { type Readable } from 'node:stream';
+import { Readable } from 'node:stream';
 
 export function describeStream(stream: Readable): string {
   return stream.readable ? 'readable' : 'not readable';

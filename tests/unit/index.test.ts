@@ -1,3 +1,4 @@
+import { Readable } from 'node:stream';
 import { parseJson, getLength, double, sum, clamp, describeStream } from '../../src/index.js';
 
 describe('parseJson', () => {
@@ -9,6 +10,10 @@ describe('parseJson', () => {
 describe('getLength', () => {
   it('returns length of a string', () => {
     expect(getLength('hello')).toBe(5);
+  });
+
+  it('returns 0 for undefined instead of throwing', () => {
+    expect(getLength(undefined)).toBe(0);
   });
 });
 
@@ -34,7 +39,6 @@ describe('clamp', () => {
 
 describe('describeStream', () => {
   it('describes a readable stream', () => {
-    const fakeStream = { readable: true } as any;
-    expect(describeStream(fakeStream)).toBe('readable');
+    expect(describeStream(Readable.from(['chunk']))).toBe('readable');
   });
 });

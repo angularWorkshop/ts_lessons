@@ -1,28 +1,20 @@
-# Exercise 19.1: Setting up ESLint for a TS Project
+# Exercise 19.1: ESLint Setup for a TS Project
 
 ## Goal
 
-Configure ESLint with typescript-eslint, enable type-aware rules, and fix all violations.
+`eslint.config.mjs` exports an empty config, so ESLint checks nothing. `src/index.ts` has six problems that `tsc` doesn't report. Configure typescript-eslint and fix the code until ESLint finds no problems in `src/`.
 
 ## Task
 
-1. Complete `eslint.config.mjs` using `typescript-eslint`.
-2. Enable `recommendedTypeChecked` preset for type-aware linting.
-3. Add rules: `no-explicit-any`, `no-floating-promises`, `no-unused-vars`, `consistent-type-imports`.
-4. Fix all lint violations in `src/index.ts`.
-5. Update `npm run check` to include linting.
-6. Make all tests pass.
+1. In `eslint.config.mjs`, build the config with `tseslint.config(...)` from `typescript-eslint`: the `recommendedTypeChecked` rule set, `languageOptions.parserOptions.projectService: true`, and these rules as `'error'`: `@typescript-eslint/no-explicit-any`, `@typescript-eslint/no-floating-promises`, `@typescript-eslint/no-unused-vars`, `@typescript-eslint/consistent-type-imports`, `@typescript-eslint/no-non-null-assertion`. Ignore `dist/`, `node_modules/`, `tests/` and `vitest.config.ts`.
+2. Fix every problem ESLint reports in `src/index.ts`.
 
-## Constraints
+## Rules
 
-- do not remove any exported functions
-- replace `any` with `unknown`, not with a made-up type
-- handle the floating promise properly (await or void)
+- `parseJson` returns `unknown`
+- `getLength(undefined)` returns `0`
+- don't disable rules and don't use `eslint-disable` comments
 
-## Run locally
+The lint check runs inside the tests (`tests/unit/lint.test.ts`) and takes a few seconds.
 
-```bash
-npm install
-npm run lint
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
