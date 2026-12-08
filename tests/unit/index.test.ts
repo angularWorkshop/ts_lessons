@@ -19,7 +19,9 @@ describe('parseEnv', () => {
     });
   });
 
-  it('throws a ZodError when DATABASE_URL is not a URL', () => {
+  it('throws a ZodError for a bad URL, a missing variable or a flag other than "true"/"false"', () => {
+    expect(() => parseEnv({ ...validSource, ENABLE_CACHE: 'yes' })).toThrow(ZodError);
+    expect(() => parseEnv({ ...validSource, NODE_ENV: undefined })).toThrow(ZodError);
     expect(() => parseEnv({ ...validSource, DATABASE_URL: 'not-a-url' })).toThrow(ZodError);
   });
 
@@ -27,11 +29,6 @@ describe('parseEnv', () => {
     expect(() => parseEnv({ ...validSource, PORT: 'abc' })).toThrow(ZodError);
     expect(() => parseEnv({ ...validSource, PORT: '-1' })).toThrow(ZodError);
     expect(() => parseEnv({ ...validSource, PORT: '3000.5' })).toThrow(ZodError);
-  });
-
-  it('throws a ZodError for a missing variable or a flag other than "true"/"false"', () => {
-    expect(() => parseEnv({ ...validSource, PORT: undefined })).toThrow(ZodError);
-    expect(() => parseEnv({ ...validSource, ENABLE_CACHE: 'yes' })).toThrow(ZodError);
   });
 });
 
