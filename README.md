@@ -1,25 +1,14 @@
 # Exercise 16.1: Config with satisfies
 
-## Goal
-
-Practice the `satisfies` operator and keep literal types narrow without losing structural validation.
-
 ## Task
 
-1. Define an app config contract.
-2. Create a config object that preserves literal values.
-3. Validate it against the contract with `satisfies`.
-4. Make all tests pass.
+`appConfig` is annotated as `AppConfig`, so its values are widened: `appConfig.theme` is `Theme`, not `'dark'`.
 
-## Constraints
+1. Remove the annotation and declare the object with `as const satisfies AppConfig`.
+2. `appConfig` keeps literal values: `theme` is `'dark'`, `apiUrl` is `'https://api.edutec.work'`, `retryCount` is `3`, all `readonly`.
+3. `appConfig` can still be assigned to an `AppConfig` variable.
+4. Assigning `appConfig.theme` to a `'light'` variable and writing `appConfig.retryCount = 5` must not compile.
 
-- keep strict typing
-- do not use `any`
-- preserve literal values instead of widening them to `string`
+The runtime values don't change, so Vitest is green from the start. Watch the `TYPE ERRORS` block in the terminal.
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
