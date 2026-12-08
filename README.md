@@ -2,25 +2,17 @@
 
 ## Goal
 
-Practice reading `tsc --extendedDiagnostics` output, comparing cold and repeated builds, and assembling a more predictable TypeScript compiler profile.
+Read the `--extendedDiagnostics` report of `tsc`, compare two builds and build a compiler profile for faster repeated builds.
 
 ## Task
 
-1. Parse a raw `extendedDiagnostics` report into structured metrics.
-2. Compare a cold build against a repeated build and compute the improvement.
-3. Build an optimized compiler config profile with incremental compilation enabled.
-4. Make all tests pass.
+1. `parseExtendedDiagnostics(report)`: counts as they are; `Memory used` from kilobytes to megabytes (divide by 1000, round to hundredths); the four times from seconds to milliseconds (multiply by 1000, round to a whole number). A missing line gives `0`.
+2. `compareBuildRuns(cold, repeated)`: `savedMs` is the difference of `totalTimeMs`; `faster` is `true` only when `savedMs > 0`; `improvementPercent` is `savedMs` as a percent of the cold build, rounded to hundredths (`0` when the cold build took `0`).
+3. `optimizeCompilerProfile(config)`: `incremental: true`; `tsBuildInfoFile` from the config or `'.tsbuildinfo'`; `include` keeps only `'src/**/*.ts'` and `'tests/**/*.ts'` (both by default); `exclude` is always `['dist', 'coverage', 'node_modules']`.
 
 ## Constraints
 
-- do not use `any`
-- parse metrics from a plain multiline string
-- preserve existing useful config fields while optimizing
-- repeated build must be recognized as faster only when the total time actually drops
+- no `any`
+- keep the exported types
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.

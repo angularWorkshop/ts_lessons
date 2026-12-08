@@ -50,6 +50,7 @@ function readMetric(report: string, pattern: RegExp): number {
 }
 
 export function parseExtendedDiagnostics(report: string): CompilerDiagnostics {
+  // TODO: the report gives memory in kilobytes and times in seconds; the result needs megabytes and milliseconds.
   return {
     files: readMetric(report, reportPatterns.files),
     lines: readMetric(report, reportPatterns.lines),
@@ -72,6 +73,7 @@ export function compareBuildRuns(
   const savedMs = coldBuild.totalTimeMs - repeatedBuild.totalTimeMs;
   const improvementPercent = coldBuild.totalTimeMs === 0 ? 0 : (savedMs / coldBuild.totalTimeMs) * 100;
 
+  // TODO: check when a run really counts as faster and how precise the percent should be.
   return {
     savedMs,
     faster: savedMs >= 0,
@@ -80,6 +82,7 @@ export function compareBuildRuns(
 }
 
 export function optimizeCompilerProfile(config: CompilerConfigProfile): CompilerConfigProfile {
+  // TODO: the profile should speed up repeated builds and check only source and test files.
   return {
     ...config,
     incremental: false,
