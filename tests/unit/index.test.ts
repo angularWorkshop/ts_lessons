@@ -1,66 +1,63 @@
+import { describe, expect, it } from 'vitest';
 import { getUserWelcomeLabel, validateUserApiResponse } from '../../src/index';
 
+const validPayload = {
+  id: 'user-1',
+  email: 'max@example.com',
+  role: 'admin',
+  profile: {
+    displayName: 'Max',
+    newsletter: true,
+  },
+};
+
 describe('validateUserApiResponse', () => {
-  it('returns success for a valid API payload', () => {
-    const result = validateUserApiResponse({
-      id: 'user-1',
-      email: 'max@example.com',
-      role: 'admin',
-      profile: {
-        displayName: 'Max',
-        newsletter: true,
-      },
-    });
+  it('accepts a valid payload and rejects the same payload with a bad email', () => {
+    const valid = validateUserApiResponse(validPayload);
+    const badEmail = validateUserApiResponse({ ...validPayload, email: 'not-an-email' });
 
-    expect(result.success).toBe(true);
+    expect(valid.success).toBe(true);
+    if (valid.success) {
+      expect(valid.data.profile.displayName).toBe('Max');
+      expect(valid.data.role).toBe('admin');
+    }
+    expect(badEmail.success).toBe(false);
+  });
 
-    if (result.success) {
-      expect(result.data.profile.displayName).toBe('Max');
-      expect(result.data.role).toBe('admin');
+  it('points the issue at the email field', () => {
+    const result = validateUserApiResponse({ ...validPayload, email: 'max.example.com' });
+
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues.map((issue) => issue.path)).toEqual([['email']]);
     }
   });
 
-  it('returns validation issues for an invalid API payload', () => {
+  it('reports every broken field, not only the first one', () => {
     const result = validateUserApiResponse({
-      id: 'user-2',
-      email: 'not-an-email',
-      role: 'super-admin',
-      profile: {
-        displayName: 'Kate',
-        newsletter: true,
-      },
+      ...validPayload,
+      email: 'broken',
+      profile: { displayName: 'Max', newsletter: 'yes' },
     });
 
     expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues.map((issue) => issue.path)).toEqual([
+        ['email'],
+        ['profile', 'newsletter'],
+      ]);
+    }
   });
 });
 
 describe('getUserWelcomeLabel', () => {
-  it('builds a welcome label for valid data', () => {
-    expect(
-      getUserWelcomeLabel({
-        id: 'user-1',
-        email: 'max@example.com',
-        role: 'editor',
-        profile: {
-          displayName: 'Max',
-          newsletter: false,
-        },
-      }),
-    ).toBe('Max (editor)');
+  it('builds a label for valid data and returns null for a bad email', () => {
+    expect(getUserWelcomeLabel({ ...validPayload, role: 'editor' })).toBe('Max (editor)');
+    expect(getUserWelcomeLabel({ ...validPayload, email: 'broken-email' })).toBeNull();
   });
 
-  it('returns null for invalid data instead of throwing', () => {
-    expect(
-      getUserWelcomeLabel({
-        id: 'user-1',
-        email: 'broken-email',
-        role: 'editor',
-        profile: {
-          displayName: 'Max',
-          newsletter: false,
-        },
-      }),
-    ).toBeNull();
+  it('returns null instead of throwing for input that is not an object', () => {
+    expect(getUserWelcomeLabel(null)).toBeNull();
+    expect(getUserWelcomeLabel('{"id":"user-1"}')).toBeNull();
   });
 });
