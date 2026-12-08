@@ -4,6 +4,8 @@ export type ServiceState = {
   isOnline: boolean;
 };
 
+// TODO: the getters keep the original property names. Each key K should become
+// get + K with the first letter in upper case.
 export type GetterTypes<T> = {
   [K in keyof T]: () => T[K];
 };
