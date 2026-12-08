@@ -1,31 +1,21 @@
 # Topic 3.1 — Typed Variables
 
-This branch contains the completed solution for the first exercise in Topic 3.
-
-## Goal
-
-Practice primitive types and learn how to handle `unknown` safely with explicit type guards.
+This branch contains the completed solution.
 
 ## Task
 
-The final solution does the following:
+Finish `src/index.ts`.
 
-1. give the exported variables their correct primitive types
-2. fix their values so they match the task expectations
-3. implement `describeUnknownValue(value: unknown): string`
+1. Give the exported variables their types and values: `studentName: string` = `'Max'`, `studentAge: number` = `28`, `isStudentActive: boolean` = `true`.
+2. Implement `describeUnknownValue(value: unknown): string`:
+   - a string → `'String: <value>'` (`''` → `'String: '`);
+   - a number → `'Number: <value>'` (`0` → `'Number: 0'`, `NaN` → `'Number: NaN'`);
+   - a boolean → `'Boolean: <value>'` (`false` too);
+   - anything else (`null`, `undefined`, objects, arrays) → `'Unsupported value'`.
 
-## Requirements
+## Rules
 
-- `studentName` must be a `string`
-- `studentAge` must be a `number`
-- `isStudentActive` must be a `boolean`
-- `describeUnknownValue` accepts `unknown`
-- do not use `any`
+- The parameter stays `unknown`. No `any` anywhere: the type tests check the exact types.
+- `const nameAsNumber: number = studentName` must not compile.
 
-## Run locally
-
-```bash
-npm install
-npm run check
-npm run build
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
