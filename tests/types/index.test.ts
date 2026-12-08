@@ -60,7 +60,7 @@ function publicContracts(): void {
   // @ts-expect-error readonly arrays have no push.
   settings.labels.push('b');
 
-  const failed: Result<number, 'offline'> = err('offline');
+  const failed = err('offline') as Result<number, 'offline'>;
 
   expectTypeOf(mapResult(failed, (value) => value * 2)).toEqualTypeOf<Result<number, 'offline'>>();
 
