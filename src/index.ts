@@ -1,3 +1,4 @@
+// TODO: each part describes one role of the record: complete the timestamps and the audit fields
 export type Timestamped = {
   createdAt: Date;
 };
@@ -10,6 +11,7 @@ export type Auditable = {
   createdBy: string;
 };
 
+// TODO: the entity must have the fields of all three parts at once
 export type Entity = Timestamped;
 
 export function createEntity(input: {

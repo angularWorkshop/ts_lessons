@@ -1,25 +1,19 @@
 # Exercise 9.1: Composable types
 
-## Goal
-
-Practice intersection types and composition of multiple object contracts into one reusable entity shape.
-
 ## Task
 
-1. Describe `Timestamped`, `Identifiable`, and `Auditable`.
-2. Compose them into `Entity`.
-3. Implement `createEntity`.
-4. Make all tests pass.
+In `src/index.ts`:
 
-## Constraints
+1. `Timestamped` has `createdAt: Date` and `updatedAt: Date`.
+2. `Identifiable` has `id: string`.
+3. `Auditable` has `createdBy: string` and `updatedBy: string`.
+4. `Entity` is the intersection `Timestamped & Identifiable & Auditable`: all five fields.
+5. `createEntity(input)` returns an `Entity` with the same `id`, `createdAt`, `updatedAt`, `createdBy`, `updatedBy` it was given.
 
-- keep strict typing
-- do not use `any`
-- `Entity` must expose every field from all source contracts
+## Rules
 
-## Run locally
+- An `Entity` is accepted wherever a `Timestamped`, an `Identifiable` or an `Auditable` is expected.
+- An object without `updatedBy` or without `id` is not an `Entity`.
+- No `any`, no `as`.
 
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
