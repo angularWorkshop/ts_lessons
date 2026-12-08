@@ -1,25 +1,14 @@
 # Exercise 13.2: Types from functions
 
-## Goal
-
-Practice `ReturnType`, `Parameters`, and `Awaited` by deriving types from real function implementations.
-
 ## Task
 
-1. Use `ReturnType` for the result of a factory function.
-2. Use `Parameters` for a wrapper around an existing function.
-3. Use `Awaited` for the resolved type of an async function.
-4. Make all tests pass.
+The functions already work. Replace the hand-written types with types derived from the functions:
 
-## Constraints
+1. `Session` comes from `buildSession` with `ReturnType`: `{ userId: string; role: 'student' | 'mentor'; createdAt: Date }`.
+2. The `args` parameter of `logAction` comes from `runAction` with `Parameters`.
+3. `CourseMeta` is what `fetchCourseMeta` resolves with: `{ title: string; lessons: number }`, built with `Awaited` and `ReturnType`.
+4. A `Session` with `role: 'admin'` or a string `createdAt`, and `logAction(['publish'])`, must not compile.
 
-- keep strict typing
-- do not use `any`
-- avoid duplicating types manually when they can be derived from functions
+Vitest is green from the start. Watch the `TYPE ERRORS` block in the terminal.
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
