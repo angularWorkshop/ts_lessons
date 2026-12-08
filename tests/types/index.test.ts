@@ -41,3 +41,30 @@ describe('mini library types', () => {
     expectTypeOf<Result<string, string>>().toMatchTypeOf<Ok<string> | Err<string>>();
   });
 });
+
+// Compile-only checks: nothing here runs during Vitest.
+function publicContracts(): void {
+  type TaskId = Brand<string, 'TaskId'>;
+
+  // @ts-expect-error a plain string is not a branded TaskId.
+  const id: TaskId = 'task-1';
+
+  const settings: DeepReadonly<{ meta: { retries: number }; labels: string[] }> = {
+    meta: { retries: 1 },
+    labels: ['a'],
+  };
+
+  // @ts-expect-error nested properties are readonly too.
+  settings.meta.retries = 2;
+
+  // @ts-expect-error readonly arrays have no push.
+  settings.labels.push('b');
+
+  const failed: Result<number, 'offline'> = err('offline');
+
+  expectTypeOf(mapResult(failed, (value) => value * 2)).toEqualTypeOf<Result<number, 'offline'>>();
+
+  void id;
+}
+
+void publicContracts;

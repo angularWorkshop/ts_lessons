@@ -1,41 +1,15 @@
 # Topic 29.1: Publish a Mini TypeScript Library
 
-Prepare a small utility library for distribution.
+A small utility library is ready in `src/index.ts`: `Brand` and `createBrand`, the `Result` type with `ok`, `err`, `isOk`, `isErr`, `mapResult`, `withDefault`, and the recursive `DeepReadonly`. The build script (`tsup`) already produces ESM, CommonJS and declarations into `dist/`. What is not ready is the package manifest.
 
-The library should expose:
+## Task
 
-- branded primitive helpers
-- a `Result` type with runtime constructors and guards
-- a recursive `DeepReadonly` utility type
+In `package.json`:
 
-Current state:
+1. `exports["."]` gives `types`, `import` and `require`: `./dist/index.d.ts`, `./dist/index.js`, `./dist/index.cjs`. They match `types`, `module` and `main`.
+2. `files` publishes `dist/index.js`, `dist/index.cjs`, `dist/index.d.ts`, `dist/index.d.cts` (a folder entry that covers them is fine) and never `src` or `tests`.
+3. A `prepack` script runs `npm run check` first and `npm run build` second, joined with `&&`.
 
-- the public API is already implemented in `src/index.ts`
-- runtime and type tests cover the library surface
-- the package manifest is still incomplete for publishing
+Don't change `src/index.ts`.
 
-Your task:
-
-1. Finish the package publishing configuration.
-2. Make the package work for both `import` and `require`.
-3. Ensure type checks run automatically before `npm pack`.
-4. Keep the generated declarations and package entrypoints aligned.
-
-Acceptance criteria:
-
-- `npm run check` passes
-- `npm run build` produces ESM, CJS and `.d.ts`
-- `npm run pack:check` succeeds
-- the package manifest contains a correct exports map and prepack hook
-
-Local verification:
-
-```bash
-PATH="$HOME/.nvm/versions/node/v24.13.0/bin:$PATH" \
-~/.nvm/versions/node/v24.13.0/bin/node \
-~/.nvm/versions/node/v24.13.0/lib/node_modules/npm/bin/npm-cli.js run check
-
-PATH="$HOME/.nvm/versions/node/v24.13.0/bin:$PATH" \
-~/.nvm/versions/node/v24.13.0/bin/node \
-~/.nvm/versions/node/v24.13.0/lib/node_modules/npm/bin/npm-cli.js run pack:check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
