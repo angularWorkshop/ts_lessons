@@ -17,7 +17,9 @@ export function Required(target: object, propertyKey: string): void {
 }
 
 export function MinLength(_length: number) {
-  return function (_target: object, _propertyKey: string): void {};
+  return function (_target: object, _propertyKey: string): void {
+    // TODO: remember the rule for this property, the same way @Required does.
+  };
 }
 
 export function getValidationMetadata(target: object): Record<string, ValidationRule[]> {
@@ -46,6 +48,8 @@ export function validate<T extends object>(instance: T): string[] {
       if (rule.type === 'required' && (!value || value === '')) {
         errors.push(`${propertyKey} is required`);
       }
+
+      // TODO: handle the other rule type from ValidationRule.
     }
   }
 

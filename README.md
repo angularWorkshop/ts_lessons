@@ -2,25 +2,17 @@
 
 ## Goal
 
-Practice property decorators and metadata-driven validation for class instances.
+Describe validation rules with property decorators and check an object against them.
 
 ## Task
 
-1. Implement `@Required` and `@MinLength(n)` for class properties.
-2. Store validation rules as metadata keyed by the class prototype.
-3. Implement `validate(instance)` so it checks every registered rule.
-4. Make all tests pass without changing the tests.
+1. In `src/index.ts`, make `@MinLength(n)` store the rule `{ type: 'minLength', value: n }` for its property, next to the rules from `@Required`.
+2. Make `validate(instance)` check that rule too: a string shorter than `n` gives `<property> must be at least <n> characters`.
+3. Errors go in the order of the properties and their rules; a field with both `@Required` and `@MinLength` can produce both errors.
 
 ## Constraints
 
-- keep validation metadata outside the instance itself
-- support multiple rules on the same property
-- return readable string errors
-- do not use `any`
+- rules are stored outside the instance, keyed by the class prototype
+- no `any`
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
