@@ -1,25 +1,17 @@
 # Exercise 8.1: API response guards
 
-## Goal
-
-Practice union types and custom type guards for narrowing API responses.
-
 ## Task
 
-1. Define a strict `ApiResponse` union.
-2. Turn `isSuccess` into a real type guard.
-3. Implement `getResponseSummary`.
-4. Make all tests pass.
+In `src/index.ts`, `ApiResponse` is the union `SuccessResponse | ErrorResponse`. Keep it as is.
 
-## Constraints
+1. `isSuccess(response: ApiResponse): response is SuccessResponse` returns `true` for `status: 'success'` and `false` for `status: 'error'`. Its result type must be a type predicate, so that `if (isSuccess(response))` narrows `response` to `SuccessResponse`, and the `else` branch to `ErrorResponse`.
+2. `getResponseSummary(response: ApiResponse): string` uses `isSuccess`:
+   - success: `'Loaded <number of items in data> users'`, e.g. `'Loaded 2 users'`, `'Loaded 0 users'` for an empty `data`;
+   - error: `'Error: <error>'`, e.g. `'Error: Unauthorized'`.
 
-- keep strict typing
-- do not use `any`
-- `isSuccess` must narrow to the success branch
+## Rules
 
-## Run locally
+- Reading `response.error` inside the success branch must not compile.
+- No `any`, no `as`.
 
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.

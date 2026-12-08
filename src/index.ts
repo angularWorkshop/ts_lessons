@@ -10,10 +10,12 @@ export type ErrorResponse = {
 
 export type ApiResponse = SuccessResponse | ErrorResponse;
 
+// TODO: make the result type tell the compiler which variant passed the check
 export function isSuccess(response: ApiResponse): boolean {
-  return response.status === 'success';
+  throw new Error('isSuccess is not implemented yet');
 }
 
 export function getResponseSummary(response: ApiResponse): string {
+  // TODO: narrow the response first, then read the fields of that variant
   return response.status;
 }
