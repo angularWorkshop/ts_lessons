@@ -1,25 +1,19 @@
 # Exercise 7.2: Abstract Shape
 
-## Goal
-
-Practice abstract classes, inheritance, and polymorphic work with a shared base type.
+This branch contains the completed solution.
 
 ## Task
 
-1. Create `abstract class Shape`.
-2. Implement `Circle` and `Rectangle`.
-3. Implement `sumAreas`.
-4. Make all tests pass.
+In `src/index.ts`:
 
-## Constraints
+1. `Shape` is an `abstract class` with `abstract area(): number`; `new Shape()` must not compile.
+2. `Circle(radius)` and `Rectangle(width, height)` extend `Shape` and override `area()`: `Math.PI * radius * radius` and `width * height`. Their constructor fields stay `public readonly`.
+3. `sumAreas(shapes: readonly Shape[]): number` returns the total area, `0` for an empty list.
 
-- keep strict typing
-- do not use `any`
-- `Shape` must not be directly instantiable
+## Rules
 
-## Run locally
+- `new Circle(1) instanceof Shape` is `true`.
+- A class that extends `Shape` without `area()` must not compile.
+- No `any`.
 
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
