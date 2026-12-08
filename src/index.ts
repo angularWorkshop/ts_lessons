@@ -1,3 +1,4 @@
+// TODO: the class declares a type parameter T, but the storage and the methods do not use it yet.
 export class Stack<T> {
   private readonly items: unknown[] = [];
 
@@ -14,5 +15,6 @@ export class Stack<T> {
   }
 }
 
+// TODO: say which type each exported stack holds.
 export const numberStack = new Stack<unknown>();
 export const stringStack = new Stack<unknown>();

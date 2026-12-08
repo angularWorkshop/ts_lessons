@@ -1,25 +1,13 @@
 # Exercise 10.1: Generic Stack
 
-## Goal
-
-Practice generic classes and make one stack implementation work safely for different value types.
-
 ## Task
 
-1. Implement `Stack<T>` with `push`, `pop`, and `peek`.
-2. Ensure `pop` returns `T | undefined`.
-3. Create `numberStack` and `stringStack`.
-4. Make all tests pass.
+`src/index.ts` has a working `Stack<T>` class, but it stores and returns `unknown`, so the type parameter does nothing.
 
-## Constraints
+1. Make `push`, `pop` and `peek` use `T`: `push(item: T): number`, `pop(): T | undefined`, `peek(): T | undefined`.
+2. Export `numberStack` as a `Stack<number>` and `stringStack` as a `Stack<string>`.
+3. `stringStack.push(42)` and `numberStack.push('42')` must not compile.
 
-- keep strict typing
-- do not use `any`
-- `Stack<string>` must reject numbers at compile time
+The runtime already works, so Vitest is green from the start. Watch the `TYPE ERRORS` block in the terminal.
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
