@@ -39,16 +39,13 @@ function buildAllProjects(): string {
 }
 
 describe('project references', () => {
-  it('core references shared', () => {
+  it('core references shared, and shared stays at the bottom with no references', () => {
     expect(referencesOf('core')).toEqual(['../shared']);
+    expect(referencesOf('shared')).toEqual([]);
   });
 
   it('web references core and shared', () => {
     expect(referencesOf('web')).toEqual(['../core', '../shared']);
-  });
-
-  it('shared stays at the bottom of the graph with no references', () => {
-    expect(referencesOf('shared')).toEqual([]);
   });
 
   it('builds every project with tsc -b and type-checks the tests without errors', () => {
