@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import {
   assignOrderToUser,
+  createOrderRecord,
   createOrderId,
   createProductId,
   createUserId,
@@ -39,8 +40,21 @@ assignOrderToUser(orderId, userId);
 // @ts-expect-error reserveProduct requires an OrderId as the first argument.
 reserveProduct(userId, productId);
 
+// @ts-expect-error a plain string is not a UserId: use createUserId.
+const rawUserId: UserId = 'user:3';
+
+// @ts-expect-error an order record needs the user's id, not an order id.
+createOrderRecord(orderId, 100);
+
+// A branded id is still a string wherever a string is expected.
+const idAsText: string = userId;
+const upperId: string = userId.toUpperCase();
+
 void wrongUserId;
 void wrongOrderId;
+void rawUserId;
+void idAsText;
+void upperId;
 
 test('branded entity IDs compile correctly', () => {
   expect(true).toBe(true);
