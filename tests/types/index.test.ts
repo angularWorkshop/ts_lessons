@@ -33,4 +33,25 @@ describe('math-utils type declarations', () => {
     expectTypeOf<Stats>().toHaveProperty('mean').toBeNumber();
     expectTypeOf<Stats>().toHaveProperty('count').toBeNumber();
   });
+
+  it('rejects arguments the library cannot handle', () => {
+    // Never called: these lines only need to fail type checking.
+    function wrongCalls() {
+      // @ts-expect-error add takes numbers, not strings
+      add('2', 3);
+      // @ts-expect-error the step of range is a number
+      range(0, 10, '2');
+      // @ts-expect-error createStats takes an array of numbers
+      createStats(['1', '2']);
+    }
+    expectTypeOf(wrongCalls).toBeFunction();
+  });
+
+  it('Stats requires every field', () => {
+    const full: Stats = { min: 1, max: 9, mean: 4.6, count: 5 };
+    expectTypeOf(full.count).toBeNumber();
+    // @ts-expect-error count is missing
+    const partial: Stats = { min: 1, max: 9, mean: 4.6 };
+    expect(partial.min).toBe(1);
+  });
 });
