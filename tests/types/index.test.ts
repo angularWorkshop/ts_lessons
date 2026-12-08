@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, expectTypeOf, test } from 'vitest';
 import { fetchData, isTodo, type Todo } from '../../src/index';
 
 type User = {
@@ -10,27 +10,19 @@ const isUser = (value: unknown): value is User => {
   return typeof value === 'object' && value !== null && 'id' in value && 'name' in value;
 };
 
-const typedTodoPromise: Promise<Todo> = fetchData('/todos/1', isTodo, async () => ({
-  id: 1,
-  title: 'Learn generics',
-  completed: false,
-}));
+// Compile-only checks: this function is never called, so nothing here runs in Vitest.
+function typeContracts(fetcher: (url: string) => Promise<unknown>) {
+  expectTypeOf(fetchData('/todos/1', isTodo, fetcher)).toEqualTypeOf<Promise<Todo>>();
+  expectTypeOf(fetchData('/users/1', isUser, fetcher)).toEqualTypeOf<Promise<User>>();
 
-const typedUserPromise: Promise<User> = fetchData('/users/1', isUser, async () => ({
-  id: 'user-1',
-  name: 'Max',
-}));
+  const typedTodoPromise: Promise<Todo> = fetchData('/todos/1', isTodo, fetcher);
+  void typedTodoPromise;
 
-void typedTodoPromise;
-void typedUserPromise;
-
-// @ts-expect-error The generic result must follow the provided guard.
-const wrongPromise: Promise<Todo> = fetchData('/users/1', isUser, async () => ({
-  id: 'user-1',
-  name: 'Max',
-}));
-
-void wrongPromise;
+  // @ts-expect-error The generic result must follow the provided guard.
+  const wrongPromise: Promise<Todo> = fetchData('/users/1', isUser, fetcher);
+  void wrongPromise;
+}
+void typeContracts;
 
 test('type contracts compile', () => {
   expect(true).toBe(true);

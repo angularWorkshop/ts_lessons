@@ -8,6 +8,7 @@ export type Todo = {
   completed: boolean;
 };
 
+// TODO: the caller gets Promise<unknown> back, and a payload the guard rejects turns into null.
 export async function fetchData<T>(
   url: string,
   guard: TypeGuard<T>,
@@ -22,6 +23,7 @@ export async function fetchData<T>(
   return payload;
 }
 
+// TODO: an object with an id is not necessarily a Todo.
 export function isTodo(value: unknown): value is Todo {
   return typeof value === 'object' && value !== null && 'id' in value;
 }

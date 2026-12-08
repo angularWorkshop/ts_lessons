@@ -1,25 +1,11 @@
 # Exercise 10.3: Typed fetch
 
-## Goal
-
-Practice generic async functions and combine them with type guards for safe response handling.
-
 ## Task
 
-1. Implement `fetchData<T>`.
-2. Return `Promise<T>` without using `any`.
-3. Validate the fetched payload through a type guard.
-4. Make all tests pass.
+`src/index.ts` has `fetchData<T>(url, guard, fetcher)`. Instead of a real network call it gets a `fetcher` function, so tests can pass any payload.
 
-## Constraints
+1. `fetchData` returns `Promise<T>`, where `T` comes from the `guard` you pass in.
+2. If the guard rejects the payload, `fetchData` throws `Error` with the message `Invalid response for <url>`.
+3. `isTodo` returns `true` only when `id` is a number, `title` is a string and `completed` is a boolean.
 
-- keep strict typing
-- do not use `any`
-- throw an error when the payload does not match the provided guard
-
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
