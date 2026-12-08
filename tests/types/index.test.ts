@@ -15,6 +15,7 @@ type ExpectedConfig = {
   };
 };
 
+// Declaration merging works only when AppConfig is an interface.
 declare module '../../src/index' {
   interface AppConfig {
     environment?: 'dev' | 'prod';
@@ -37,6 +38,17 @@ void getResponseMessageParametersMustUseUnion;
 void defaultConfigMustMatchExpectedShape;
 void augmentedConfigMustCompile;
 void selectionReasonMustBeExplicit;
+
+// Compile-time only: this function is never called.
+function compileTimeChecks(): void {
+  // @ts-expect-error a success response must carry data
+  getResponseMessage({ status: 'success' });
+
+  // @ts-expect-error there is no 'done' status
+  getResponseMessage({ status: 'done' });
+}
+
+void compileTimeChecks;
 
 test('type contracts compile', () => {
   expect(true).toBe(true);

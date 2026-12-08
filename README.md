@@ -1,26 +1,20 @@
 # Exercise 5.2: type vs interface
 
-## Goal
-
-Learn when a union should be modeled with `type` and when an object contract should be modeled with `interface`.
+This branch contains the completed solution.
 
 ## Task
 
-1. Model the API response through a `type` union.
-2. Model the application config through an `interface`.
-3. Fix `getResponseMessage`.
-4. Export the final choice in `selectionReason`.
+In `src/index.ts`:
 
-## Constraints
+1. `ApiResponse` is a `type` union of three states: `{ status: 'success'; data: readonly string[] }`, `{ status: 'error'; error: string }`, `{ status: 'loading' }`.
+2. `AppConfig` is an `interface` with `apiBaseUrl: string`, `retryCount: number` and `features: { darkMode: boolean; analytics: boolean }`. The type tests add a field to it through declaration merging, which only works for an interface.
+3. `defaultConfig` = `{ apiBaseUrl: '/api', retryCount: 3, features: { darkMode: true, analytics: false } }`.
+4. `getResponseMessage(response: ApiResponse): string` returns `'Loaded <n> items'` (`'Loaded 0 items'` for empty data), `'Error: <error>'` or `'Loading...'`.
+5. `selectionReason` records your choice: `apiResponse: 'type'`, `appConfig: 'interface'` (keep `as const`).
 
-- keep strict typing
-- do not use `any`
-- `ApiResponse` must represent distinct states
-- `AppConfig` must stay augmentable as an interface
+## Rules
 
-## Run locally
+- `getResponseMessage({ status: 'success' })` (no data) and `getResponseMessage({ status: 'done' })` must not compile.
+- No `any`.
 
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
