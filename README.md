@@ -2,26 +2,18 @@
 
 ## Goal
 
-Practice incremental migration of a small JavaScript module into TypeScript while preserving behavior and tightening the public API.
+Move the small JavaScript module in `src/legacy/` to TypeScript without changing what it does.
 
 ## Task
 
-1. Migrate the module in `src/legacy/` from `.js` files to `.ts` files.
-2. Replace loose JavaScript inference with explicit TypeScript types.
-3. Remove broad parameter acceptance so invalid calls fail at compile time.
-4. Keep the runtime behavior intact.
-5. Make all tests pass.
+1. Rename every file in `src/legacy/` from `.js` to `.ts`: `discounts`, `index`, `money`, `receipt`, `shipping`. No `.js` files are left there.
+2. Turn `allowJs` off in `tsconfig.json` (remove it or set it to `false`).
+3. Type every exported function with the types from `src/contracts.ts`: `LineItem`, `ShippingZone`, `Coupon`, `OrderReceipt`.
+4. Keep the behavior and the public exports of `src/index.ts`.
 
-## Constraints
+## Rules
 
-- do not use `any`
-- preserve the existing module behavior
-- finish with a type-safe public API
-- the migrated module should still be split into small focused files
+- `buildOrderReceipt(items, 'moon-base', coupon)`, `getShippingCost('moon-base', 1)`, a line item with `quantity: '2'`, a percent coupon without `value` and `formatCents('7000')` must not compile.
+- No `any`.
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
