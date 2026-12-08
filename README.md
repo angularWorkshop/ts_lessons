@@ -1,25 +1,18 @@
 # Exercise 6.1: Overloaded add
 
-## Goal
-
-Practice function overloads, explicit implementation signatures, and typed rest parameters.
+This branch contains the completed solution.
 
 ## Task
 
-1. Add overloads for `add`.
-2. Support `number + number` and `string + string`.
-3. Implement `sumAll(...values: number[]): number`.
-4. Make all tests pass.
+In `src/index.ts`:
 
-## Constraints
+1. Give `add` two overloads: `add(first: number, second: number): number` and `add(first: string, second: string): string`. Numbers are added (`add(2, 3)` → `5`), strings are joined (`add('Type', 'Script')` → `'TypeScript'`, `add('1', '2')` → `'12'`).
+2. `sumAll(...values: number[]): number` returns the sum of all arguments: `sumAll(2, 3, 5)` → `10`, `sumAll(7)` → `7`, `sumAll()` → `0`.
 
-- keep strict typing
-- do not use `any`
-- do not support mixed `string` and `number` arguments in `add`
+## Rules
 
-## Run locally
+- `add(1, 'a')` and `add('a', 1)` must not compile.
+- `sumAll(1, '2')` must not compile.
+- No `any`.
 
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
