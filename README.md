@@ -1,26 +1,10 @@
 # Exercise 13.1: Configuration via Record
 
-## Goal
-
-Practice `Record<K, V>` by describing a strict config object with fixed keys and shared value rules.
-
 ## Task
 
-1. Define `ConfigKey` as a union of string literals.
-2. Create `AppConfig` via `Record<ConfigKey, ConfigValue>`.
-3. Implement `validateConfig`.
-4. Make all tests pass.
+1. `ConfigKey` is exactly `'apiUrl' | 'timeout' | 'debug'`.
+2. `AppConfig` is `Record<ConfigKey, ConfigValue>`: every key is required, unknown keys are rejected.
+3. `validateConfig(config)` returns `true` only if `apiUrl` is a non-empty string, `timeout` is a number `>= 0` and `debug` is a boolean.
+4. A config without `debug`, a config with an extra `mode` key, and reading `config.port` must not compile.
 
-## Constraints
-
-- keep strict typing
-- do not use `any`
-- config must require every key from the union
-- extra keys must be rejected at compile time
-
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
