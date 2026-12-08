@@ -68,3 +68,28 @@ test('runtime helpers keep their public contracts', () => {
     })
   ).toBeString();
 });
+
+test('AsyncValue unwraps any depth and leaves plain values alone', () => {
+  expectTypeOf<AsyncValue<Promise<Promise<Promise<number>>>>>().toEqualTypeOf<number>();
+  expectTypeOf<AsyncValue<string>>().toEqualTypeOf<string>();
+});
+
+test('Mutable stays shallow', () => {
+  // Never called: these lines only need to type-check (or fail where marked).
+  function editUser(user: Mutable<ApiUser>) {
+    user.role = 'mentor';
+    // @ts-expect-error nested arrays keep their readonly
+    user.tags.push('extra');
+  }
+  expectTypeOf(editUser).toBeFunction();
+  expectTypeOf<Mutable<ApiUser>['tags']>().toEqualTypeOf<readonly string[]>();
+});
+
+test('UpdatePayload drops every protected key and keeps the rest optional', () => {
+  // @ts-expect-error email is protected too
+  const emailPatch: SafeUserPatch = { email: 'new@edutec.dev' };
+  const emptyPatch: SafeUserPatch = {};
+  expectTypeOf(emailPatch).toEqualTypeOf<SafeUserPatch>();
+  expectTypeOf(emptyPatch).toEqualTypeOf<SafeUserPatch>();
+  expectTypeOf<keyof UpdatePayload<RetryConfig>>().toEqualTypeOf<'attempts' | 'backoffMs'>();
+});
