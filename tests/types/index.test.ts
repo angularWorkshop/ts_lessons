@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, expectTypeOf, test } from 'vitest';
 import {
   type DeepPartial,
   type MyPartial,
@@ -8,34 +8,39 @@ import {
   type Profile,
 } from '../../src/index';
 
-const partialProfile: MyPartial<Profile> = {};
-const requiredProfile: MyRequired<Profile> = {
-  id: 'profile-1',
-  nickname: 'max',
-  stats: {
-    score: 10,
-    tags: ['ts'],
-  },
-};
-const nullableProfile: Nullable<Profile> = {
-  id: null,
-  nickname: null,
-  stats: null,
-};
-const deepPartialProfile: DeepPartial<Profile> = {
-  stats: {
-    score: 10,
-  },
-};
+// Compile-only checks: this function is never called, so nothing here runs in Vitest.
+function typeContracts(readonlyProfile: MyReadonly<Profile>) {
+  expectTypeOf<MyPartial<Profile>>().toEqualTypeOf<Partial<Profile>>();
+  expectTypeOf<MyRequired<Profile>>().toEqualTypeOf<Required<Profile>>();
+  expectTypeOf<MyReadonly<Profile>>().toEqualTypeOf<Readonly<Profile>>();
+  expectTypeOf<Nullable<Profile>>().toEqualTypeOf<{
+    id: string | null;
+    nickname?: string | null;
+    stats: { score: number; tags: string[] } | null;
+  }>();
+  expectTypeOf<DeepPartial<Profile>>().toEqualTypeOf<{
+    id?: string;
+    nickname?: string;
+    stats?: { score?: number; tags?: string[] };
+  }>();
+  expectTypeOf<DeepPartial<string[]>>().toEqualTypeOf<string[]>();
 
-void partialProfile;
-void requiredProfile;
-void nullableProfile;
-void deepPartialProfile;
+  const partialProfile: MyPartial<Profile> = {};
+  const deepPartialProfile: DeepPartial<Profile> = { stats: { score: 10 } };
+  void partialProfile;
+  void deepPartialProfile;
 
-const readonlyProfile = {} as MyReadonly<Profile>;
-// @ts-expect-error readonly properties must not be writable.
-readonlyProfile.id = 'new-id';
+  // @ts-expect-error MyRequired makes nickname required too.
+  const withoutNickname: MyRequired<Profile> = {
+    id: 'profile-1',
+    stats: { score: 10, tags: ['ts'] },
+  };
+  void withoutNickname;
+
+  // @ts-expect-error readonly properties must not be writable.
+  readonlyProfile.id = 'new-id';
+}
+void typeContracts;
 
 test('type contracts compile', () => {
   expect(true).toBe(true);
