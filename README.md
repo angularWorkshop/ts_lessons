@@ -2,24 +2,19 @@
 
 ## Goal
 
-Practice recursive type-level path traversal by implementing `DeepPick<T, Path>` for dot-notation paths like `user.profile.address.city`.
+`getDeepValue(state, 'user.profile.address.city')` reads a nested value by a dot-separated path. Right now any string is accepted as a path, and the result type is the whole state. Make the compiler check the path and know the result type.
 
 ## Task
 
-1. Implement `Paths<T>` so it produces valid dot-notation paths for nested objects.
-2. Implement `DeepPick<T, Path>` so it resolves the type at the given path.
-3. Keep `getDeepValue` restricted to valid paths only.
-4. Make all tests pass.
+1. `Paths<T>` is the union of every valid path in `T`: top-level keys, keys of nested objects joined with `.`, at any depth. Paths to nested objects (`'user.stats'`) count too.
+2. `DeepPick<T, Path>` is the type at that path: `DeepPick<AcademyState, 'user.profile.address.city'>` is `string`, `DeepPick<AcademyState, 'user.stats'>` is `{ completedLessons: number }`, an unknown path gives `never`.
 
-## Constraints
+## Rules
 
-- do not use `any`
-- invalid paths must fail at compile time
-- the runtime helper may stay generic, but the returned type must match the path
+- these must not compile as `Paths<AcademyState>`: `'user.profile.country'`, `'user.profile.name.first'`, `'user.'`; and `getDeepValue(state, 'featureFlags.editor.theme')`
+- `getDeepValue(state, 'user.stats.completedLessons')` has the type `number`
+- don't change `AcademyState`, `buildAcademyState`, `getDeepValue` or the tests
+- no `any`
+- Vitest is green from the start; watch the `TYPE ERRORS` block
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
