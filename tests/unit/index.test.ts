@@ -1,8 +1,12 @@
 import { navigateTo, routes } from '../../src/index';
 
 describe('routes', () => {
-  it('navigates only using known route strings at runtime', () => {
+  it('keeps the route list and navigates to every known route', () => {
     expect(routes).toEqual(['/', '/courses', '/profile']);
-    expect(navigateTo('/courses')).toBe('Navigating to /courses');
+    expect(routes.map((route) => navigateTo(route))).toEqual([
+      'Navigating to /',
+      'Navigating to /courses',
+      'Navigating to /profile',
+    ]);
   });
 });
