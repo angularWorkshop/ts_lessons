@@ -31,3 +31,17 @@ describe('global ENV type', () => {
     expectTypeOf(globalThis.ENV.debug).toBeBoolean();
   });
 });
+
+describe('global declarations reject wrong use', () => {
+  it('keeps the element type and the ENV shape', () => {
+    // Never called: these lines only need to fail type checking.
+    function wrongUse() {
+      // @ts-expect-error unique() on strings returns string[]
+      const nums: number[] = ['a', 'b'].unique();
+      // @ts-expect-error 'staging' is not an AppEnv mode
+      ENV.mode = 'staging';
+      return nums;
+    }
+    expectTypeOf(wrongUse).toBeFunction();
+  });
+});
