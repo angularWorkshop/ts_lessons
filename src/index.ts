@@ -22,6 +22,7 @@ export function Log() {
     }
 
     descriptor.value = function (this: This, ...args: Args): Return {
+      // TODO: the log entry must show the arguments of the call, not only the method name.
       this.logs.push(`${String(propertyKey)}()`);
       return originalMethod.apply(this, args);
     };
@@ -36,6 +37,8 @@ export function Memoize() {
     _propertyKey: string | symbol,
     descriptor: TypedPropertyDescriptor<ClassMethod<This, Args, Return>>,
   ): TypedPropertyDescriptor<ClassMethod<This, Args, Return>> {
+    // TODO: wrap the method so that a repeated call with the same arguments on the same object
+    // returns the saved result instead of running the method again.
     return descriptor;
   };
 }

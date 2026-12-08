@@ -2,25 +2,18 @@
 
 ## Goal
 
-Practice classic TypeScript method decorators by implementing logging and per-instance memoization.
+Write two method decorators: one logs calls with their arguments, the other caches results per object.
 
 ## Task
 
-1. Implement `@Log()` so it records the method name together with serialized arguments.
-2. Implement `@Memoize()` so repeated calls with the same arguments reuse the cached result.
-3. Apply both decorators to the provided `PricingService` class.
-4. Make all tests pass without changing the tests.
+1. In `src/index.ts`, finish `@Log()`: every call of `formatInvoice` adds `formatInvoice(<args>)` to `service.logs`, each argument passed through `serializeArg` and joined with `", "`.
+2. Implement `@Memoize()`: a repeated `convertTotal` call with the same arguments on the same object returns the saved result without running the method.
+3. Each `PricingService` instance has its own cache.
+4. Keep the method signatures: decorated methods take and return the same types.
 
 ## Constraints
 
-- use decorator syntax, not wrapper calls in plain functions
-- preserve the original method return types
-- memoization must be isolated per class instance
-- do not use `any`
+- no `any`
+- do not change `PricingService` and the tests
 
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
