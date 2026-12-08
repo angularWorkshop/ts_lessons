@@ -32,4 +32,4 @@ function typeContracts(result: ValidationResult<Profile>) {
   }
 }
 void typeContracts;
-test('type contracts are checked by npm run typecheck', () => expect(true).toBe(true));
+test('type contracts compile', () => expect(true).toBe(true));

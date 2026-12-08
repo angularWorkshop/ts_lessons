@@ -1,26 +1,11 @@
 # Generic Form Validator
 
-Reference solution. The exact same tests are used in the starter.
-
 ## Task
 
-Fix ValidationSchema so each field K receives ValidationRule<T[K]>. Implement validate and isValid.
+Work in `src/index.ts`.
 
-The schema must include every field, even optional-valued fields. Each rule returns null or an error string. Keep the first failing rule per field, continue with other fields, and return the original object on success. Do not mutate the form or rules.
+1. Fix `ValidationSchema<T>`: the rules for each field get the type of that field. Every field needs an entry, optional fields included.
+2. `isValid(result)` returns `true` for `valid: true` and narrows the union.
+3. `validate(data, schema)` runs the rules of each field in order and keeps the first message that isn't `null` (an empty string `''` is an error too). Later rules of that field don't run; other fields are still checked. On success it returns `{ valid: true, data }` with the original object; on failure `{ valid: false, errors }` without `data`. Symbol keys work. Don't mutate the form or the rule arrays.
 
-## Files to edit
-
-src/index.ts
-
-## Checks
-
-```bash
-npm install
-npm run typecheck
-npm test
-npm run build
-```
-
-StackBlitz installs dependencies and starts the status runner automatically. Changes trigger another check. The starter reports NOT COMPLETED until the task is solved; the answer reports COMPLETED. The starter also contains intentional type errors in the exercise contract; fix the TODO types rather than weakening type tests or compiler options.
-
-Do not edit tests to complete the exercise.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
