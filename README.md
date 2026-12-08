@@ -1,36 +1,15 @@
 # Topic 2.1 — Create a Project tsconfig
 
-This branch contains the starter for the first exercise in Topic 2.
-
-## Goal
-
-Set up a real `tsconfig.json` for a small Node.js TypeScript project and make the compiler settings explicit.
-
 ## Task
 
-Fix the root `tsconfig.json`.
+The code in `src/index.ts` already works. Your job is the root `tsconfig.json`:
 
-You need to make sure that:
+1. `"strict": true`
+2. `"noUncheckedIndexedAccess": true`
+3. `"rootDir": "./src"`
+4. `"outDir": "./dist"`
+5. `"include": ["src/**/*.ts"]` — only the source files, no tests
 
-1. `strict` is enabled
-2. `noUncheckedIndexedAccess` is enabled
-3. `rootDir` is `./src`
-4. `outDir` is `./dist`
-5. the config includes the source files correctly
+Compiling the project with this config must produce `dist/index.js` (not `dist/src/index.js`) and nothing from `tests/`. `tsconfig.vitest.json` is for the tests: leave it as is. Don't change `src/index.ts` or the tests.
 
-`tsconfig.vitest.json` is already prepared for tests. Do not move the task there.
-
-## Requirements
-
-- keep the source code in `src/index.ts` unchanged
-- do not edit the tests
-- the project config must compile source files into `dist/`
-- `npm run check` must pass
-
-## Run locally
-
-```bash
-npm install
-npm run check
-npm run build
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
