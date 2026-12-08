@@ -1,30 +1,19 @@
 # Topic 4.2 — Status Enum
 
-This branch contains the completed solution for the second exercise in Topic 4.
-
-## Goal
-
-Practice string enums and use them instead of ad-hoc string literals in filtering logic.
+This branch contains the completed solution.
 
 ## Task
 
-The final solution does the following:
+In `src/index.ts` a status is any string. Make it a fixed set:
 
-1. create a string `enum Status`
-2. use it inside the user model
-3. implement `filterUsersByStatus`
+1. Export a string enum `Status` with `Active = 'active'`, `Inactive = 'inactive'`, `Pending = 'pending'`.
+2. `UserRecord.status` has the type `Status`; the `users` data uses the enum members.
+3. `filterUsersByStatus(list: readonly UserRecord[], status: Status): UserRecord[]` returns the users with that status, `[]` if there are none.
 
-## Requirements
+## Rules
 
-- `Status` must include `Active`, `Inactive`, and `Pending`
-- users store `status` through the enum, not plain string literals
-- filtering must return only users with the requested status
-- do not use `any`
+- `filterUsersByStatus(users, 'active')` must not compile: pass `Status.Active`.
+- A record with `status: 'active'` (a plain string) must not compile.
+- No `any`.
 
-## Run locally
-
-```bash
-npm install
-npm run check
-npm run build
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
