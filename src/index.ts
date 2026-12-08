@@ -11,6 +11,6 @@ export const users: readonly UserRecord[] = [
 ];
 
 export function filterUsersByStatus(list: readonly UserRecord[], status: string): UserRecord[] {
-  // TODO: replace string literals with a string enum and type the status argument with it
+  // TODO: any string passes as a status here; keep the allowed statuses in one place
   return list.filter((user: UserRecord) => user.status === status);
 }
