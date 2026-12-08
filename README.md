@@ -1,25 +1,10 @@
 # Exercise 11.1: UnwrapPromise
 
-## Goal
-
-Practice conditional types, `infer`, and recursive type unwrapping for nested promises.
-
 ## Task
 
-1. Implement `UnwrapPromise<T>` without using the built-in `Awaited`.
-2. Make it recursively unwrap nested `Promise` values.
-3. Keep non-promise types unchanged.
-4. Make all tests pass.
+1. Write `UnwrapPromise<T>` with a conditional type and `infer`: `UnwrapPromise<Promise<string>>` is `string`, `UnwrapPromise<Promise<Promise<number>>>` is `number`, `UnwrapPromise<boolean>` is `boolean`, `UnwrapPromise<string | Promise<number>>` is `string | number`.
+2. Change the return type of `resolveValue<T>(value: T)` to `Promise<UnwrapPromise<T>>`.
 
-## Constraints
+The runtime already works, so Vitest is green from the start. Watch the `TYPE ERRORS` block in the terminal.
 
-- keep strict typing
-- do not use `any`
-- the utility must work for `Promise<Promise<string>>`
-
-## Run locally
-
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
