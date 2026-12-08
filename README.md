@@ -1,26 +1,12 @@
 # Type-Safe API Client
 
-Starter project. TODOs are intentionally incomplete.
-
 ## Task
 
-Complete the Endpoint response types, isSuccess, and apiGet. Keep the supplied ApiResponse discriminated union.
+Work in `src/index.ts`. Models live in `src/models.ts`; the in-memory server, `buildUrl`, `decodePayload` and `ApiError` live in `src/transport.ts`. No network or API key is needed.
 
-The transport and URL/payload helpers are supplied in src/transport.ts. No network or API key is needed. apiGet accepts an optional injected transport as the third argument. Detail routes require { id }; lists allow optional filters. ApiError keeps its status code; unexpected errors become 500; invalid payloads become 502.
+1. In `Endpoint`, replace each `unknown` response: `'/users'` → `User[]`, `'/users/:id'` → `User`, `'/posts'` → `Post[]`.
+2. `isSuccess(response)` returns `true` for `status: 'success'` and narrows the union.
+3. `apiGet(endpoint, params?, transport?)` builds the URL, calls the transport (default `localTransport`), decodes the payload and returns `{ status: 'success', data }`. It never rejects: an `ApiError` becomes `{ status: 'error', error: message, code }`, any other `Error` gets code `500`, a thrown non-Error value gets `error: 'Request failed'` and code `500`. Invalid payloads come out of `decodePayload` as code `502`.
+4. Unknown endpoints, a missing id for `'/users/:id'`, and wrong filter types must not compile.
 
-## Files to edit
-
-src/index.ts
-
-## Checks
-
-```bash
-npm install
-npm run typecheck
-npm test
-npm run build
-```
-
-StackBlitz installs dependencies and starts the status runner automatically. Changes trigger another check. The starter reports NOT COMPLETED until the task is solved; the answer reports COMPLETED. The starter also contains intentional type errors in the exercise contract; fix the TODO types rather than weakening type tests or compiler options.
-
-Do not edit tests to complete the exercise.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
