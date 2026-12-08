@@ -11,5 +11,6 @@ export const messages: TranslationDictionary = {
 };
 
 export function getTranslation(dictionary: TranslationDictionary, key: string): string {
+  // TODO: look the key up in the dictionary; when there is no such key, answer with the dictionary's own fallback
   return dictionary.defaultLocale;
 }
