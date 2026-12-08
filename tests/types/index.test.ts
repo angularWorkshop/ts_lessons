@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, expectTypeOf, test } from 'vitest';
 import {
   createUser,
   updateUser,
@@ -7,31 +7,44 @@ import {
   type User,
 } from '../../src/index';
 
-const createDtoShape: CreateUserDto = {
-  name: 'Max',
-  email: 'max@example.com',
-};
+// Compile-only checks: this function is never called, so nothing here runs in Vitest.
+function typeContracts(user: User) {
+  expectTypeOf<CreateUserDto>().toEqualTypeOf<{ name: string; email: string }>();
+  expectTypeOf<UpdateUserDto>().toEqualTypeOf<{ name?: string; email?: string }>();
+  expectTypeOf(createUser).returns.toEqualTypeOf<User>();
+  expectTypeOf(updateUser).returns.toEqualTypeOf<User>();
 
-const updateDtoShape: UpdateUserDto = {
-  name: 'Anna',
-};
+  const createDtoShape: CreateUserDto = { name: 'Max', email: 'max@example.com' };
+  const updateDtoShape: UpdateUserDto = { name: 'Anna' };
+  const emptyPatch: UpdateUserDto = {};
+  void createDtoShape;
+  void updateDtoShape;
+  void emptyPatch;
 
-const createdUser: User = createUser(createDtoShape);
-const updatedUser: User = updateUser(createdUser, updateDtoShape);
+  const createWithId: CreateUserDto = {
+    // @ts-expect-error create dto must not contain id.
+    id: 'user:max@example.com',
+    name: 'Max',
+    email: 'max@example.com',
+  };
+  const createWithDate: CreateUserDto = {
+    name: 'Max',
+    email: 'max@example.com',
+    // @ts-expect-error create dto must not contain createdAt.
+    createdAt: new Date(),
+  };
+  void createWithId;
+  void createWithDate;
 
-void createDtoShape;
-void updateDtoShape;
-void createdUser;
-void updatedUser;
+  // @ts-expect-error create dto requires email.
+  createUser({ name: 'Max' });
 
-// @ts-expect-error create dto must not contain id.
-const invalidCreateDto: CreateUserDto = {
-  id: 'user:max@example.com',
-  name: 'Max',
-  email: 'max@example.com',
-};
-
-void invalidCreateDto;
+  updateUser(user, {
+    // @ts-expect-error a patch cannot change the id.
+    id: 'user:other@example.com',
+  });
+}
+void typeContracts;
 
 test('type contracts compile', () => {
   expect(true).toBe(true);
