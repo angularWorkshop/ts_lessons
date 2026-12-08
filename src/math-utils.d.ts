@@ -1,15 +1,8 @@
-// TODO: Replace every `any` with proper, specific types.
-// TODO: Define the Stats interface with actual fields.
-//
-// Look at math-utils.js for the real signatures:
-//   add(a, b)          → number
-//   multiply(a, b)     → number
-//   clamp(value, min, max) → number
-//   range(start, end, step?) → number[]
-//   createStats(values) → { min, max, mean, count }
+// TODO: Describe the real library. Read math-utils.js: what each function
+// takes and what it returns. Replace every `any` with a concrete type.
+// Stats should list the fields that createStats actually returns.
 
 export interface Stats {
-  // TODO: replace the index signature with concrete fields
   [key: string]: any;
 }
 
