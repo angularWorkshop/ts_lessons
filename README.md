@@ -1,32 +1,20 @@
 # Topic 1.2 — Type Legacy JS Helpers
-
-This branch contains the completed solution for the second exercise in Topic 1.
-
-## Goal
-
-Take a small JavaScript-style utility file and turn it into proper TypeScript without changing its runtime behavior.
+This branch contains the completed solution.
 
 ## Task
 
-Review the final version in `src/index.ts`.
+`src/index.ts` holds three helpers written as plain JavaScript. They already work; your job is the types. The `User` type (`name: string`, `age: number`) is already declared in the file.
 
-This exercise types three helpers:
+- `sumPrices(prices: readonly number[]): number` — the sum of the prices, `0` for an empty list.
+- `formatUser(user: User): string` — `'Max (28)'` for `{ name: 'Max', age: 28 }`.
+- `isAdult(age: number): boolean` — `true` from 18.
 
-1. `sumPrices`
-2. `formatUser`
-3. `isAdult`
+## Rules
 
-## Requirements
+- `sumPrices(['10', '20'])`, `formatUser({ name: 'Max' })` and `isAdult('18')` must not compile.
+- `sumPrices` accepts a `readonly number[]`.
+- Runtime behavior stays the same. No `any`.
 
-- `sumPrices` must accept a readonly array of numbers and return a number
-- `formatUser` must accept a `User` object and return a string
-- `isAdult` must accept a number and return a boolean
-- do not use `any`
+The tests already pass at the start: the task is checked by the compiler, watch the `TYPE ERRORS` block.
 
-## Run locally
-
-```bash
-npm install
-npm run check
-npm run build
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.

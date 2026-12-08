@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { formatUser, isAdult, sumPrices, type User } from '../../src/index';
 
-// These assignments intentionally surface direct TypeScript mismatch errors.
+// These assignments surface direct TypeScript mismatch errors while the signatures are wrong.
 const sumPricesParametersMustBeReadonlyNumberArray: [readonly number[]] =
   null as unknown as Parameters<typeof sumPrices>;
 const sumPricesReturnMustBeNumber: number = null as unknown as ReturnType<typeof sumPrices>;
@@ -18,6 +18,25 @@ void formatUserParametersMustMatchUser;
 void formatUserReturnMustBeString;
 void isAdultParametersMustBeNumber;
 void isAdultReturnMustBeBoolean;
+
+// Compile-time only: this function is never called.
+function compileTimeChecks(): void {
+  // A readonly list must be accepted: sumPrices promises not to change it.
+  const cart: readonly number[] = [10, 20];
+  const total: number = sumPrices(cart);
+  void total;
+
+  // @ts-expect-error prices are numbers, not strings
+  sumPrices(['10', '20']);
+
+  // @ts-expect-error a User needs both name and age
+  formatUser({ name: 'Max' });
+
+  // @ts-expect-error age is a number, not a string
+  isAdult('18');
+}
+
+void compileTimeChecks;
 
 test('type contracts compile', () => {
   expect(true).toBe(true);
