@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import {
   formatUserName,
   getUserById,
@@ -64,5 +65,15 @@ describe('createConfig', () => {
 
   it('does not include debug key when not needed', () => {
     expect('debug' in createConfig(3000)).toBe(false);
+  });
+});
+
+describe('tsconfig.json', () => {
+  it('turns on strict mode and the extra strict flags', () => {
+    const { compilerOptions } = JSON.parse(readFileSync('tsconfig.json', 'utf8'));
+    expect(compilerOptions.strict).toBe(true);
+    expect(compilerOptions.noUncheckedIndexedAccess).toBe(true);
+    expect(compilerOptions.exactOptionalPropertyTypes).toBe(true);
+    expect(compilerOptions.noImplicitOverride).toBe(true);
   });
 });

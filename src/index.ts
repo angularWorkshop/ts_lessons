@@ -1,3 +1,6 @@
+// TODO: turn on the strict flags in tsconfig.json, save, and fix every error
+// the compiler reports in this file.
+
 // ---- Types ----
 
 export interface User {
@@ -14,25 +17,25 @@ export interface AppConfig {
 
 // ---- Functions ----
 
-// TODO: add type annotation for the `user` parameter (noImplicitAny)
+// TODO: fix what noImplicitAny reports here
 export function formatUserName(user) {
   return (user.name as string).toUpperCase();
 }
 
-// TODO: handle the case when user is not found (strictNullChecks)
+// TODO: fix what strictNullChecks reports here
 export function getUserById(users: User[], id: string): string {
   const user = users.find((u) => u.id === id);
   return user.name;
 }
 
-// TODO: account for empty arrays (noUncheckedIndexedAccess)
+// TODO: fix what noUncheckedIndexedAccess reports here
 export function getFirstElement(items: string[]): string {
   return items[0];
 }
 
 // ---- Classes ----
 
-// TODO: initialize baseUrl properly (strictPropertyInitialization)
+// TODO: fix what strictPropertyInitialization reports here
 export class ApiClient {
   baseUrl: string;
 
@@ -41,7 +44,7 @@ export class ApiClient {
   }
 }
 
-// TODO: add override keyword (noImplicitOverride)
+// TODO: fix what noImplicitOverride reports in the subclass below
 export class BaseLogger {
   log(msg: string): string {
     return `[LOG] ${msg}`;
@@ -61,7 +64,7 @@ export class PrefixLogger extends BaseLogger {
   }
 }
 
-// TODO: do not assign undefined explicitly to optional property (exactOptionalPropertyTypes)
+// TODO: fix what exactOptionalPropertyTypes reports here
 export function createConfig(port: number): AppConfig {
   return { port, debug: undefined };
 }
