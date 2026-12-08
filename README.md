@@ -2,25 +2,22 @@
 
 ## Goal
 
-Practice recursive conditional and mapped types by implementing a deep readonly utility that works with nested objects, arrays, and functions.
+`DeepReadonly<T>` in `src/index.ts` is just `Readonly<T>`: it protects only the top-level fields. Nested objects, arrays and the objects inside them can still be changed. Make it recursive.
 
 ## Task
 
-1. Implement `DeepReadonly<T>`.
-2. Make nested object properties readonly.
-3. Make arrays readonly while keeping their item types recursively readonly.
-4. Leave function types unchanged.
-5. Make all tests pass.
+Rewrite `DeepReadonly<T>` so that:
 
-## Constraints
+1. every field at every level is `readonly`;
+2. arrays become `ReadonlyArray` (no `push`), and their items are deeply readonly too;
+3. functions stay as they are and can still be called;
+4. primitives (`string`, `number`, `boolean`) stay as they are.
 
-- do not use `any`
-- functions must stay callable
-- treat arrays recursively, not just the top-level container
+## Rules
 
-## Run locally
+- `DeepReadonly<number[]>` is `readonly number[]`, `DeepReadonly<string>` is `string`
+- don't change `FeatureConfig`, `asDeepReadonly`, `buildFeatureConfig` or the tests
+- no `any`
+- Vitest is green from the start; watch the `TYPE ERRORS` block
 
-```bash
-npm install
-npm run check
-```
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file.
